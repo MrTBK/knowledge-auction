@@ -6,14 +6,14 @@ Built by **Aziz Tabakh (`tbk`)**. This repository distributes the **Android app*
 
 ## Android Installation
 
-1. Download `KnowledgeAuction-v2.1.0-release.apk` and `KnowledgeAuction-v2.1.0-release.apk.sha256` from **GitHub Releases**.
+1. Download `KnowledgeAuction-v2.1.1-release.apk` and `KnowledgeAuction-v2.1.1-release.apk.sha256` from **GitHub Releases**.
 2. Verify the checksum in PowerShell (optional):
    ```powershell
-   Get-FileHash KnowledgeAuction-v2.1.0-release.apk -Algorithm SHA256
+   Get-FileHash KnowledgeAuction-v2.1.1-release.apk -Algorithm SHA256
    ```
 3. Install on Android 7.0+ (API 24+) via file manager or ADB:
    ```powershell
-   adb install -r KnowledgeAuction-v2.1.0-release.apk
+   adb install -r KnowledgeAuction-v2.1.1-release.apk
    ```
 
 ## Screenshots

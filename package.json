@@ -1,6 +1,6 @@
 {
   "name": "knowledge-auction",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "private": true,
   "description": "Offline two-team Arabic Knowledge Auction Android app with Host Judge Mode, 61 categories, and 4,367 globally balanced verified questions",
   "author": "Aziz Tabakh (tbk)",
