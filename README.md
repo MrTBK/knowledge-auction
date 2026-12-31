@@ -1,6 +1,6 @@
 # مزاد المعرفة — Knowledge Auction (Android)
 
-An offline-first **Android** two-team Arabic knowledge auction game show application. Teams compete by bidding on how many verified answers they can name before the timer runs out.
+An offline-first **Android** two-team Arabic knowledge auction game show application built by **Aziz Tabakh (`tbk0`)**. Teams compete live out loud by bidding on how many verified answers they can name before the timer runs out, managed effortlessly by a host judge.
 
 > **Supported Distribution**: This project is distributed exclusively as an **Android application** (`com.knowledgeauction.app`). Standalone web hosting and PWA distribution have been removed, while the shared TypeScript game engine and React interface remain bundled directly inside the Android APK.
 
@@ -66,6 +66,8 @@ Every question in `data/question_bank.json` has been audited and assigned an exp
    ```
    Output APK: `android-app/app/build/outputs/apk/release/app-release.apk`
 
-## License
+## Copyright & License
 
-MIT License — see [LICENSE](LICENSE).
+Copyright © 2026 **Aziz Tabakh (`tbk0`)**.
+
+Released under the **MIT License** — see [LICENSE](LICENSE).
