@@ -1,8 +1,20 @@
-# مزاد المعرفة — Knowledge Auction (Android)
+# مزاد المعرفة (Knowledge Auction Android)
 
-An offline-first **Android** two-team Arabic knowledge auction game show application built by **Aziz Tabakh (`tbk0`)**. Teams compete live out loud by bidding on how many verified answers they can name before the timer runs out, managed effortlessly by a host judge.
+Run a live two-team Arabic knowledge auction game 100% offline on Android. Teams bid on how many verified answers they can shout out before the clock stops, while a host judge calls the round in one tap.
 
-> **Supported Distribution**: This project is distributed exclusively as an **Android application** (`com.knowledgeauction.app`). Standalone web hosting and PWA distribution have been removed, while the shared TypeScript game engine and React interface remain bundled directly inside the Android APK.
+Built by **Aziz Tabakh (`tbk`)**. This repository distributes the **Android app** (`com.knowledgeauction.app`) exclusively and bundles the React UI and TypeScript game engine inside the APK.
+
+## Android Installation
+
+1. Download `KnowledgeAuction-v2.1.0-release.apk` and `KnowledgeAuction-v2.1.0-release.apk.sha256` from **GitHub Releases**.
+2. Verify the checksum in PowerShell (optional):
+   ```powershell
+   Get-FileHash KnowledgeAuction-v2.1.0-release.apk -Algorithm SHA256
+   ```
+3. Install on Android 7.0+ (API 24+) via file manager or ADB:
+   ```powershell
+   adb install -r KnowledgeAuction-v2.1.0-release.apk
+   ```
 
 ## Screenshots
 
@@ -12,62 +24,43 @@ An offline-first **Android** two-team Arabic knowledge auction game show applica
 
 ## Main Features
 
-- **Two-Team Auction Gameplay & Quick Presets**: Remembers team names and favorite category presets (`Classic Mix`, `Cars Pack`, `Sports Pack`, `Random 8`), configurable answer timer (`30s`, `45s`, `60s`), min bid, and increment.
-- **Host Judge Mode & Lifecycle Safety**: Built for live two-team play out loud with a `+1` spoken tally, collapsible approved-answer list, one-tap win/fail verdict buttons, pause/resume clock freeze (including on Android app switch), screen wake-lock (`FLAG_KEEP_SCREEN_ON`), and audio/vibration cues.
-- **61 Extensible Categories**: 50 core general knowledge categories plus 11 dedicated automotive and motorsport categories (Car Brands, Car Models, Supercars & Hypercars, Classic Cars, Electric Vehicles, Automotive Technology, Motorsports, Formula 1 Teams & Drivers, Motorcycle Brands & Models, Automotive History, Engines & Mechanical Components).
-- **4,367 Globally Balanced, Factually Verified Questions**: Every category holds at least `15` verified questions (`5` Easy / `5` Medium / `5` Hard minimum). Questions follow the Arabic `"كم تقدر تذكر ...؟"` format, carry source references, have at least 8 verified distinct answers (average 40.12 answers/question), and maintain worldwide regional representation (`19.94%` Africa, `20.02%` Asia, `20.08%` Europe, `11.93%` North America, `11.99%` South America, `10.0%` Middle East & Arab World, `6.04%` Oceania; `0` concentration flags).
-- **Unlimited Question Changes & Non-Repetition**: Unlimited question changes before the auction closes; displayed and replaced questions never repeat within the same match.
-- **Improved Arabic Answer Validation**: Normalizes Arabic diacritics, alef (`أإآٱ`), teh marbuta (`ة/ه`), alef maksura (`ى/ي`), definite article (`ال`), Arabic-Indic digits, and English aliases; prevents false fuzzy matches on numeric variants; rejects generic/partial guesses; and preserves a host manual-correction audit trail.
-- **Automatic Opponent Scoring**: If the winning bidder fails to reach the bid count before the timer expires, the opposing team automatically receives the full round points.
-- **100% Offline Android SQLite Persistence & DB Migration**: Runs completely offline with zero network permissions required; all 61 categories, 4,367 questions, active match autosaves, and match history live in native `SQLiteDatabase` (`PRAGMA user_version = 4` upgrades bundled banks while preserving `games` history, custom categories, usage counts, and host-added questions).
+- **Host Judge Mode (No Typing Needed)**: Tap `+1` for spoken answers, check a collapsible approved-answers list, and tap Win or Fail directly without typing on a phone keyboard.
+- **Fast Match Setup**: Remember team names locally and load categories in one tap with presets (`Classic Mix`, `Cars Pack`, `Sports Pack`, `Random 8`), `30s`/`45s`/`60s` timers, and custom bid rules.
+- **4,367 Globally Balanced Questions (`61` Categories)**: Play `50` general topics plus `11` automotive and motorsport categories. Every category holds at least `15` verified questions (`5` Easy `200`, `5` Medium `400`, `5` Hard `600`) with `8+` distinct answers (avg `40.12`) and `0` regional concentration flags (`19.94%` Africa, `20.02%` Asia, `20.08%` Europe, `11.93%` North America, `11.99%` South America, `10.0%` Middle East & Arab World, `6.04%` Oceania).
+- **Auction & Arabic Answer Engine**: Support unlimited pre-bid question changes, zero repeat questions in a match, automatic opponent points on failed bids, and Arabic/English spelling normalization.
+- **Offline Android Lifecycle Safety**: Keep the screen awake (`FLAG_KEEP_SCREEN_ON`), auto-pause countdowns when switching apps, trigger audio and vibration cues, and migrate bundled `SQLiteDatabase` data (`PRAGMA user_version = 4`) while keeping saved games and host custom questions.
 
-## Android Installation
+## Question Bank Quality
 
-1. Download `KnowledgeAuction-v2.1.0-release.apk` and `KnowledgeAuction-v2.1.0-release.apk.sha256` from the **GitHub Releases** page.
-2. Verify the SHA-256 checksum (optional):
-   ```powershell
-   Get-FileHash KnowledgeAuction-v2.1.0-release.apk -Algorithm SHA256
-   ```
-3. Install on an Android 7.0+ (API 24+) device via file manager or ADB:
-   ```powershell
-   adb install -r KnowledgeAuction-v2.1.0-release.apk
-   ```
+Audited all `25,000` raw baseline questions, rejected `17,620` unverified filler rows, and rebuilt **`4,367 VERIFIED`** questions from REST Countries, Nobel Foundation API, NHTSA vPIC, Jolpica F1, IUPAC, NASA/IAU, UNESCO, FIFA/UEFA, and cross-verified Wikipedia/Wikidata sources (`1,458` Easy, `1,451` Medium, `1,458` Hard, `0` missing sources). Inspect full breakdowns in [`data/question_quality_report.json`](data/question_quality_report.json) and [`data/geo_distribution_report.json`](data/geo_distribution_report.json).
 
 ## Technology Stack
 
-- **Android Shell**: Kotlin, Jetpack Compose (`ComponentActivity` + edge-to-edge `WebView`), Android `SQLiteDatabase` (`@JavascriptInterface` bridge)
-- **Bundled UI & Shared Engine**: React 19, TypeScript, Tailwind CSS v4, Vite 7, Lucide Icons
-- **Question Audit & Verification Pipeline**: Python 3 querying REST Countries / ISO 3166, Nobel Foundation Official API, US DOT NHTSA vPIC Vehicle Registry, Jolpica / Ergast F1 Archive, IUPAC Periodic Table, NASA/IAU Solar System, UNESCO World Heritage, FIFA/UEFA records, and Wikipedia-sitelink cross-verified Wikidata
-- **Automated Testing**: Vitest
+- **Android App**: Kotlin, Jetpack Compose (`ComponentActivity` + `WebView`), native Android `SQLiteDatabase` (`@JavascriptInterface`)
+- **Offline UI & Game Engine**: React 19, TypeScript, Tailwind CSS v4, Vite 7, Lucide Icons
+- **Verification Pipeline & Tests**: Python 3 fact/geo audit pipeline and Vitest (`17` automated checks)
 
-## Question Bank Audit & Quality
+## Build From Source
 
-Every question in `data/question_bank.json` has been audited and assigned an explicit `verificationStatus` (`VERIFIED`, `NEEDS REVIEW`, or `REJECTED`), `verifiedAt`, and `sources[]`:
-
-- Baseline 25,000 raw generated questions audited: `17,620` rejected (artificial letter/length filler and awkward taxonomy artifacts), `7,348` held for cross-verification, `32` initially verified.
-- After cross-verification against institutional APIs, region-stratified Wikidata, and global Wikipedia sitelinks plus automotive/motorsport expansion and worldwide geographic rebalancing: **`4,367 VERIFIED`** active questions across **`61`** categories (`1,458` Easy, `1,451` Medium, `1,458` Hard; minimum `15` per category; `0` missing sources; minimum `8` verified answers/question; `0` regional concentration flags).
-- Full per-category breakdown, geographic balance, and shortfalls below 1,000 are recorded transparently in [`data/question_quality_report.json`](data/question_quality_report.json) and [`data/geo_distribution_report.json`](data/geo_distribution_report.json).
-
-## Build From Source (Android)
-
-1. Install Node dependencies and bundle the shared React UI into Android assets:
+1. Install Node packages and bundle the offline UI into Android assets:
    ```powershell
    npm install
    npm run build:mobile
    ```
-2. Run the automated test suite:
+2. Run typecheck and Vitest:
    ```powershell
+   npx tsc --noEmit
    npm test
    ```
-3. Build the Android Release APK (set `KA_KEYSTORE_PATH`, `KA_KEYSTORE_PASSWORD`, `KA_KEY_ALIAS`, `KA_KEY_PASSWORD` or `android-app/keystore.properties` outside Git for production signing; falls back to local debug signing if absent):
+3. Build the release APK inside `android-app/` (supply `keystore.properties` or `KA_KEYSTORE_*` env vars outside Git for release signing; debug signing acts as fallback):
    ```powershell
    cd android-app
    .\gradlew.bat assembleRelease
    ```
-   Output APK: `android-app/app/build/outputs/apk/release/app-release.apk`
+   APK path: `android-app/app/build/outputs/apk/release/app-release.apk`
 
 ## Copyright & License
 
-Copyright © 2026 **Aziz Tabakh (`tbk0`)**.
+Copyright (c) 2026 **Aziz Tabakh (`tbk`)**.
 
-Released under the **MIT License** — see [LICENSE](LICENSE).
+Licensed under the **MIT License**. See [LICENSE](LICENSE).

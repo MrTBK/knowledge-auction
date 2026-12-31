@@ -3,7 +3,7 @@
   "version": "2.1.0",
   "private": true,
   "description": "Offline two-team Arabic Knowledge Auction Android app with Host Judge Mode, 61 categories, and 4,367 globally balanced verified questions",
-  "author": "Aziz Tabakh (tbk0)",
+  "author": "Aziz Tabakh (tbk)",
   "type": "module",
   "scripts": {
     "build:mobile": "vite build && node -e \"const fs=require('node:fs'); fs.rmSync('android-app/app/src/main/assets/web',{recursive:true,force:true}); fs.cpSync('dist','android-app/app/src/main/assets/web',{recursive:true}); fs.rmSync('dist',{recursive:true,force:true});\"",
