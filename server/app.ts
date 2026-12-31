@@ -14,9 +14,12 @@ import {
   finishGame,
   overrideSubmissionStatus,
   passAuction,
+  pauseAnsweringTimer,
   placeBid,
   replaceRoundQuestion,
+  resolveRoundByJudge,
   restartRoundAuction,
+  resumeAnsweringTimer,
   startRound,
   submitAnswer,
 } from '../shared/engine.js';
@@ -435,6 +438,47 @@ export function createApp(db: DatabaseSync) {
     if (!game) return;
     try {
       const next = finishAnsweringEarly(game);
+      saveGameState(db, next);
+      res.json(next);
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+
+  app.post('/api/games/:id/rounds/pause', (req, res) => {
+    const game = requireGame(req, res);
+    if (!game) return;
+    try {
+      const next = pauseAnsweringTimer(game);
+      saveGameState(db, next);
+      res.json(next);
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+
+  app.post('/api/games/:id/rounds/resume', (req, res) => {
+    const game = requireGame(req, res);
+    if (!game) return;
+    try {
+      const next = resumeAnsweringTimer(game);
+      saveGameState(db, next);
+      res.json(next);
+    } catch (err) {
+      handleError(res, err);
+    }
+  });
+
+  app.post('/api/games/:id/rounds/judge', (req, res) => {
+    const game = requireGame(req, res);
+    if (!game) return;
+    try {
+      const schema = z.object({
+        outcome: z.enum(['bidding_succeeded', 'bidding_failed']),
+        reportedCount: z.number().int().min(0).max(500).optional(),
+      });
+      const { outcome, reportedCount } = schema.parse(req.body);
+      const next = resolveRoundByJudge(game, outcome, reportedCount);
       saveGameState(db, next);
       res.json(next);
     } catch (err) {

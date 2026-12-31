@@ -1,7 +1,67 @@
-import { useMemo, useState } from 'react';
-import { ArrowRight, CheckSquare, Clock, Play, Search, Shuffle, Square, Users } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Car, CheckSquare, Clock, Play, Search, Shuffle, Sparkles, Square, Trophy, Users } from 'lucide-react';
 import { Category, GameConfig, TimerOption } from '@shared/types';
 import { CategoryIcon } from './IconMap';
+
+const SETUP_PREFS_KEY = 'ka_setup_prefs_v1';
+
+interface SetupPrefs {
+  team1Name?: string;
+  team2Name?: string;
+  timerSeconds?: TimerOption;
+  minBid?: number;
+  bidIncrement?: number;
+  selectedIds?: string[];
+}
+
+function loadSetupPrefs(): SetupPrefs {
+  try {
+    const raw = localStorage.getItem(SETUP_PREFS_KEY);
+    return raw ? (JSON.parse(raw) as SetupPrefs) : {};
+  } catch {
+    return {};
+  }
+}
+
+const CARS_PRESET = [
+  'cars-automobiles',
+  'car-brands',
+  'car-models',
+  'supercars-hypercars',
+  'classic-cars',
+  'electric-vehicles',
+  'automotive-technology',
+  'motorsports',
+  'formula-1',
+  'f1-teams-drivers',
+  'motorcycles',
+  'automotive-history',
+  'engines-mechanical',
+];
+
+const SPORTS_PRESET = [
+  'football',
+  'sports',
+  'basketball',
+  'formula-1',
+  'tennis',
+  'olympic-games',
+  'motorsports',
+  'f1-teams-drivers',
+];
+
+const CLASSIC_MIX_PRESET = [
+  'food',
+  'football',
+  'general-knowledge',
+  'history',
+  'science',
+  'geography',
+  'movies-series',
+  'music',
+  'technology',
+  'countries-capitals',
+];
 
 interface SetupScreenProps {
   categories: Category[];
@@ -16,16 +76,41 @@ export function SetupScreen({
   onStartGame,
   isSubmitting,
 }: SetupScreenProps) {
-  const [team1Name, setTeam1Name] = useState('Team 1');
-  const [team2Name, setTeam2Name] = useState('Team 2');
-  const [timerSeconds, setTimerSeconds] = useState<TimerOption>(45);
-  const [minBid, setMinBid] = useState(3);
-  const [bidIncrement, setBidIncrement] = useState(1);
-  const [search, setSearch] = useState('');
-  const [selectedIds, setSelectedIds] = useState<string[]>(() =>
-    categories.slice(0, 8).map((c) => c.id)
+  const [initialPrefs] = useState<SetupPrefs>(() => loadSetupPrefs());
+  const [team1Name, setTeam1Name] = useState(initialPrefs.team1Name || 'Team 1');
+  const [team2Name, setTeam2Name] = useState(initialPrefs.team2Name || 'Team 2');
+  const [timerSeconds, setTimerSeconds] = useState<TimerOption>(
+    initialPrefs.timerSeconds === 30 || initialPrefs.timerSeconds === 45 || initialPrefs.timerSeconds === 60
+      ? initialPrefs.timerSeconds
+      : 45
   );
+  const [minBid, setMinBid] = useState(initialPrefs.minBid && initialPrefs.minBid >= 1 ? initialPrefs.minBid : 3);
+  const [bidIncrement, setBidIncrement] = useState(
+    initialPrefs.bidIncrement && initialPrefs.bidIncrement >= 1 ? initialPrefs.bidIncrement : 1
+  );
+  const [search, setSearch] = useState('');
+  const [selectedIds, setSelectedIds] = useState<string[]>(() => {
+    const valid = new Set(categories.map((c) => c.id));
+    const saved = (initialPrefs.selectedIds ?? []).filter((id) => valid.has(id));
+    return saved.length > 0 ? saved : categories.slice(0, 8).map((c) => c.id);
+  });
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    try {
+      const prefs: SetupPrefs = {
+        team1Name,
+        team2Name,
+        timerSeconds,
+        minBid,
+        bidIncrement,
+        selectedIds,
+      };
+      localStorage.setItem(SETUP_PREFS_KEY, JSON.stringify(prefs));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [team1Name, team2Name, timerSeconds, minBid, bidIncrement, selectedIds]);
 
   const filteredCategories = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -46,6 +131,10 @@ export function SetupScreen({
 
   const selectAll = () => setSelectedIds(categories.map((c) => c.id));
   const clearAll = () => setSelectedIds([]);
+  const applyPreset = (presetIds: string[]) => {
+    const valid = new Set(categories.map((c) => c.id));
+    setSelectedIds(presetIds.filter((id) => valid.has(id)));
+  };
   const pickRandom = (count: number) => {
     const shuffled = [...categories].sort(() => Math.random() - 0.5);
     setSelectedIds(shuffled.slice(0, Math.min(count, shuffled.length)).map((c) => c.id));
@@ -215,6 +304,30 @@ export function SetupScreen({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => applyPreset(CLASSIC_MIX_PRESET)}
+                className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-emerald-400/35 bg-emerald-400/10 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-400/20"
+              >
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>تنوع كلاسيكي</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => applyPreset(CARS_PRESET)}
+                className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-400/10 px-3 py-2 text-xs font-bold text-sky-300 hover:bg-sky-400/20"
+              >
+                <Car className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>حزمة السيارات</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => applyPreset(SPORTS_PRESET)}
+                className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-rose-400/35 bg-rose-400/10 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-400/20"
+              >
+                <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>الرياضة</span>
+              </button>
               <button
                 type="button"
                 onClick={() => pickRandom(8)}

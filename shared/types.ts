@@ -127,6 +127,8 @@ export interface AnsweringState {
   endsAt: number | null;
   durationSeconds: TimerOption;
   remainingSeconds: number;
+  isPaused?: boolean;
+  pausedAt?: number | null;
   timerExpired: boolean;
   isFinished: boolean;
   submissions: AnswerSubmission[];
@@ -141,6 +143,7 @@ export interface RoundResult {
   correctCount: number;
   requiredCount: number;
   scored: boolean;
+  judgeDecision?: 'bidding_succeeded' | 'bidding_failed';
   completedAt: string;
 }
 

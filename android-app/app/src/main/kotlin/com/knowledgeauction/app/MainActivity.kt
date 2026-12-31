@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.graphics.Color
 import android.os.Bundle
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
@@ -38,6 +39,7 @@ class MainActivity : ComponentActivity() {
       statusBarStyle = SystemBarStyle.dark(Color.parseColor("#070B14")),
       navigationBarStyle = SystemBarStyle.dark(Color.parseColor("#070B14")),
     )
+    window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 
     val mobileDb = MobileDatabase(applicationContext, onMinimize = { moveTaskToBack(true) })
 
@@ -113,6 +115,11 @@ class MainActivity : ComponentActivity() {
         )
       }
     }
+  }
+
+  override fun onPause() {
+    super.onPause()
+    webViewRef?.evaluateJavascript("window.dispatchEvent(new CustomEvent('android-pause'));", null)
   }
 
   private fun guessMimeType(path: String): String =

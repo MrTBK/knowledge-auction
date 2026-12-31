@@ -9,6 +9,9 @@ import {
   Gavel,
   Hand,
   Lock,
+  Minus,
+  Pause,
+  Play,
   Plus,
   RefreshCw,
   RotateCcw,
@@ -20,6 +23,7 @@ import {
 } from 'lucide-react';
 import { DIFFICULTY_LABELS, GameState, TeamId } from '@shared/types';
 import { countAcceptedAnswers, getMinimumNextBid } from '@shared/engine';
+import { playFeedback } from '../feedback';
 
 interface RoundArenaProps {
   game: GameState;
@@ -31,6 +35,9 @@ interface RoundArenaProps {
   onCancelNoBid: () => Promise<void>;
   onSubmitAnswer: (text: string) => Promise<void>;
   onOverrideAnswer: (submissionId: string, decision: 'accepted' | 'rejected') => Promise<void>;
+  onPauseTimer: () => Promise<void>;
+  onResumeTimer: () => Promise<void>;
+  onJudgeRound: (outcome: 'bidding_succeeded' | 'bidding_failed', reportedCount?: number) => Promise<void>;
   onTimeout: () => Promise<void>;
   onFinishEarly: () => Promise<void>;
   onCompleteRound: () => Promise<void>;
@@ -46,6 +53,9 @@ export function RoundArena({
   onCancelNoBid,
   onSubmitAnswer,
   onOverrideAnswer,
+  onPauseTimer,
+  onResumeTimer,
+  onJudgeRound,
   onTimeout,
   onFinishEarly,
   onCompleteRound,
@@ -53,11 +63,16 @@ export function RoundArena({
   const round = game.currentRound!;
   const [customBid, setCustomBid] = useState<string>('');
   const [answerText, setAnswerText] = useState('');
+  const [judgeCount, setJudgeCount] = useState<number>(0);
+  const [showManualTyping, setShowManualTyping] = useState(false);
+  const [showJudgeReference, setShowJudgeReference] = useState(false);
   const [showSampleAnswers, setShowSampleAnswers] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState<number>(round.answering.remainingSeconds);
 
   const answerInputRef = useRef<HTMLInputElement>(null);
   const timeoutFiredRef = useRef<boolean>(false);
+  const lastTickSecRef = useRef<number>(-1);
+  const prevPhaseRef = useRef<string>(round.phase);
 
   const minNextBid = getMinimumNextBid(round.auction, game.config.auctionConfig);
 
@@ -67,12 +82,29 @@ export function RoundArena({
 
   useEffect(() => {
     setShowSampleAnswers(false);
+    setShowJudgeReference(false);
+    setShowManualTyping(false);
+    setJudgeCount(0);
     timeoutFiredRef.current = false;
+    lastTickSecRef.current = -1;
   }, [round.roundNumber, round.question.id]);
 
-  // Countdown timer synced to absolute endsAt timestamp with strict cleanup + visibilitychange sync
+  // Play win/fail feedback when transitioning into round_result
   useEffect(() => {
-    if (round.phase !== 'answering' || round.answering.isFinished || !round.answering.endsAt) {
+    if (prevPhaseRef.current !== 'round_result' && round.phase === 'round_result' && round.result) {
+      playFeedback(round.result.succeeded ? 'success' : 'fail');
+    }
+    prevPhaseRef.current = round.phase;
+  }, [round.phase, round.result]);
+
+  // Countdown timer synced to absolute endsAt timestamp with pause freeze + visibilitychange + tick audio
+  useEffect(() => {
+    if (
+      round.phase !== 'answering' ||
+      round.answering.isFinished ||
+      round.answering.isPaused ||
+      !round.answering.endsAt
+    ) {
       setSecondsLeft(round.answering.remainingSeconds);
       return;
     }
@@ -81,6 +113,10 @@ export function RoundArena({
     const tick = () => {
       const rem = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
       setSecondsLeft(rem);
+      if (rem > 0 && rem <= 5 && rem !== lastTickSecRef.current) {
+        lastTickSecRef.current = rem;
+        playFeedback('tick');
+      }
       if (rem <= 0 && !timeoutFiredRef.current) {
         timeoutFiredRef.current = true;
         void onTimeout();
@@ -98,13 +134,14 @@ export function RoundArena({
       window.clearInterval(timerId);
       document.removeEventListener('visibilitychange', onVis);
     };
-  }, [round.phase, round.answering.endsAt, round.answering.isFinished, round.answering.remainingSeconds, onTimeout]);
-
-  useEffect(() => {
-    if (round.phase === 'answering') {
-      answerInputRef.current?.focus();
-    }
-  }, [round.phase]);
+  }, [
+    round.phase,
+    round.answering.endsAt,
+    round.answering.isFinished,
+    round.answering.isPaused,
+    round.answering.remainingSeconds,
+    onTimeout,
+  ]);
 
   const currentTeam = game.teams[round.auction.currentTurn];
   const highestBidderTeam = round.auction.highestBidder
@@ -113,9 +150,13 @@ export function RoundArena({
   const winningTeam = round.auction.winningTeam ? game.teams[round.auction.winningTeam] : null;
 
   const acceptedCount = countAcceptedAnswers(round.answering.submissions);
+  const displayedAcceptedCount = Math.max(acceptedCount, judgeCount);
   const requiredCount = round.auction.winningBid ?? 0;
+  const opposingTeam = winningTeam
+    ? game.teams[winningTeam.id === 'team1' ? 'team2' : 'team1']
+    : null;
   const progressPct =
-    requiredCount > 0 ? Math.min(100, Math.round((acceptedCount / requiredCount) * 100)) : 0;
+    requiredCount > 0 ? Math.min(100, Math.round((displayedAcceptedCount / requiredCount) * 100)) : 0;
 
   const timerPct =
     round.answering.durationSeconds > 0
@@ -292,7 +333,10 @@ export function RoundArena({
                           key={val}
                           type="button"
                           disabled={isBusy}
-                          onClick={() => void onPlaceBid(round.auction.currentTurn, val)}
+                          onClick={() => {
+                            playFeedback('bid');
+                            void onPlaceBid(round.auction.currentTurn, val);
+                          }}
                           className="touch-target inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-5 py-3 text-base font-black text-slate-950 transition hover:bg-amber-300 disabled:opacity-50"
                         >
                           <Plus className="h-4 w-4" aria-hidden="true" />
@@ -319,9 +363,10 @@ export function RoundArena({
                       <button
                         type="button"
                         disabled={isBusy || Number(customBid) < minNextBid}
-                        onClick={() =>
-                          void onPlaceBid(round.auction.currentTurn, Number(customBid))
-                        }
+                        onClick={() => {
+                          playFeedback('bid');
+                          void onPlaceBid(round.auction.currentTurn, Number(customBid));
+                        }}
                         className="touch-target rounded-xl border border-amber-400/45 bg-amber-400/15 px-4 py-2 text-sm font-bold text-amber-200 hover:bg-amber-400/25 disabled:opacity-40"
                       >
                         تأكيد المزايدة
@@ -331,7 +376,10 @@ export function RoundArena({
                     <button
                       type="button"
                       disabled={isBusy}
-                      onClick={() => void onPassAuction(round.auction.currentTurn)}
+                      onClick={() => {
+                        playFeedback('pass');
+                        void onPassAuction(round.auction.currentTurn);
+                      }}
                       className="touch-target ms-auto inline-flex items-center gap-2 rounded-xl border border-rose-400/45 bg-rose-500/15 px-5 py-2.5 text-sm font-extrabold text-rose-200 transition hover:bg-rose-500/25 disabled:opacity-50"
                     >
                       <Hand className="h-4 w-4" aria-hidden="true" />
@@ -383,10 +431,10 @@ export function RoundArena({
         </section>
       )}
 
-      {/* PHASE 2: ANSWERING */}
-      {round.phase === 'answering' && winningTeam && (
+      {/* PHASE 2: ANSWERING (Judge Controls + Optional Reference / Manual Input) */}
+      {round.phase === 'answering' && winningTeam && opposingTeam && (
         <section aria-labelledby="answering-heading" className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {/* Timer & Progress Column */}
+          {/* Timer & Pause Column */}
           <div className="stage-card flex flex-col items-center justify-between rounded-3xl p-6 text-center">
             <div className="w-full">
               <span className="text-xs font-bold text-slate-400">الفريق المجيب</span>
@@ -405,12 +453,14 @@ export function RoundArena({
 
             {/* Huge Countdown Clock */}
             <div
-              className={`my-6 flex flex-col items-center justify-center rounded-full border-4 p-6 ${
-                secondsLeft <= 10
-                  ? 'animate-urgent border-rose-500 bg-rose-500/15 text-rose-300'
-                  : 'border-amber-400/70 bg-amber-400/10 text-amber-300'
+              className={`my-5 flex flex-col items-center justify-center rounded-full border-4 p-6 ${
+                round.answering.isPaused
+                  ? 'border-sky-400 bg-sky-500/15 text-sky-200'
+                  : secondsLeft <= 10
+                    ? 'animate-urgent border-rose-500 bg-rose-500/15 text-rose-300'
+                    : 'border-amber-400/70 bg-amber-400/10 text-amber-300'
               }`}
-              style={{ inlineSize: '11rem', blockSize: '11rem' }}
+              style={{ inlineSize: '10.5rem', blockSize: '10.5rem' }}
             >
               <Clock className="mb-1 h-5 w-5" aria-hidden="true" />
               <div
@@ -420,14 +470,20 @@ export function RoundArena({
               >
                 {secondsLeft}
               </div>
-              <span className="text-xs font-bold">ثانية</span>
+              <span className="text-xs font-bold">
+                {round.answering.isPaused ? 'مؤقت موقوف' : 'ثانية'}
+              </span>
             </div>
 
             <div className="w-full space-y-3">
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
                 <div
                   className={`h-full transition-all duration-200 ${
-                    secondsLeft <= 10 ? 'bg-rose-500' : 'bg-amber-400'
+                    round.answering.isPaused
+                      ? 'bg-sky-400'
+                      : secondsLeft <= 10
+                        ? 'bg-rose-500'
+                        : 'bg-amber-400'
                   }`}
                   style={{ width: `${timerPct}%` }}
                 />
@@ -435,9 +491,9 @@ export function RoundArena({
 
               <div className="rounded-2xl border border-white/10 bg-slate-950/80 p-3">
                 <div className="flex items-center justify-between text-sm font-extrabold">
-                  <span className="text-slate-300">التقدم</span>
+                  <span className="text-slate-300">تقدّم التحكيم</span>
                   <span className="font-latin text-xl text-emerald-300">
-                    {acceptedCount} / {requiredCount}
+                    {displayedAcceptedCount} / {requiredCount}
                   </span>
                 </div>
                 <div className="mt-2 h-3 w-full overflow-hidden rounded-full bg-slate-800">
@@ -451,106 +507,257 @@ export function RoundArena({
               <button
                 type="button"
                 disabled={isBusy}
-                onClick={() => void onFinishEarly()}
-                className="touch-target w-full rounded-xl border border-rose-400/35 bg-rose-500/10 px-4 py-2 text-xs font-bold text-rose-200 hover:bg-rose-500/20"
+                onClick={() => {
+                  playFeedback('tap');
+                  if (round.answering.isPaused) {
+                    void onResumeTimer();
+                  } else {
+                    void onPauseTimer();
+                  }
+                }}
+                className="touch-target inline-flex w-full items-center justify-center gap-2 rounded-xl border border-sky-400/35 bg-sky-500/15 px-4 py-2.5 text-sm font-bold text-sky-200 hover:bg-sky-500/25 disabled:opacity-50"
               >
-                إنهاء الإجابة مبكراً
+                {round.answering.isPaused ? (
+                  <>
+                    <Play className="h-4 w-4" aria-hidden="true" />
+                    <span>استئناف المؤقت</span>
+                  </>
+                ) : (
+                  <>
+                    <Pause className="h-4 w-4" aria-hidden="true" />
+                    <span>إيقاف المؤقت مؤقتاً</span>
+                  </>
+                )}
               </button>
             </div>
           </div>
 
-          {/* Answer Input & Live Submissions Feed */}
-          <div className="stage-card flex flex-col rounded-3xl p-5 sm:p-6 lg:col-span-2">
-            <form onSubmit={handleAnswerSubmit} className="mb-4 flex gap-2.5">
-              <label htmlFor="answer-input" className="sr-only">
-                أدخل الإجابة
-              </label>
-              <input
-                ref={answerInputRef}
-                id="answer-input"
-                type="text"
-                value={answerText}
-                onChange={(e) => setAnswerText(e.target.value)}
-                placeholder="اكتب الإجابة واضغط Enter (يدعم العربية والإنجليزية)..."
-                className="min-w-0 flex-1 rounded-2xl border border-amber-400/40 bg-slate-950 px-4 py-3.5 text-base font-bold text-white placeholder:text-slate-400 focus:border-amber-400"
-              />
-              <button
-                type="submit"
-                disabled={isBusy || !answerText.trim()}
-                className="touch-target inline-flex items-center gap-2 rounded-2xl bg-emerald-400 px-6 py-3.5 font-black text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50"
-              >
-                <Send className="h-4 w-4" aria-hidden="true" />
-                <span>إرسال</span>
-              </button>
-            </form>
+          {/* Host / Judge Panel (Zero Typing Needed!) */}
+          <div className="stage-card flex flex-col justify-between gap-4 rounded-3xl p-5 sm:p-6 lg:col-span-2">
+            <div>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Gavel className="h-5 w-5 text-amber-400" aria-hidden="true" />
+                  <h3 className="text-lg font-black text-white">لوحة الحَكَم والمقدّم</h3>
+                </div>
+                <span className="rounded-lg bg-slate-800 px-2.5 py-1 text-xs font-bold text-slate-300">
+                  بدون كتابة: احسم الجولة بضغطة واحدة
+                </span>
+              </div>
 
-            <div className="mb-2 flex items-center justify-between text-xs text-slate-400">
-              <span>الإجابات المقدمة ({round.answering.submissions.length})</span>
-              <span>يمكن للمقدم قبول أو رفض أي إجابة يدوياً</span>
+              {/* Optional 1-tap spoken tally counter */}
+              <div className="mb-4 rounded-2xl border border-white/10 bg-slate-950/75 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-bold text-slate-400">
+                      عدّاد الإجابات الشفهية (اختياري للمساعدة)
+                    </div>
+                    <div className="font-latin mt-1 text-2xl font-black text-white">
+                      {displayedAcceptedCount}{' '}
+                      <span className="text-base font-bold text-slate-400">/ {requiredCount}</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => {
+                        playFeedback('tap');
+                        setJudgeCount((c) => c + 1);
+                      }}
+                      className="touch-target inline-flex items-center gap-1.5 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-black text-slate-950 hover:bg-amber-300"
+                    >
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                      <span>+1 إجابة صحيحة</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isBusy || judgeCount <= 0}
+                      onClick={() => setJudgeCount((c) => Math.max(0, c - 1))}
+                      aria-label="إنقاص العدّاد"
+                      className="touch-target inline-flex items-center justify-center rounded-xl border border-white/15 bg-slate-800 px-3 py-2.5 text-white hover:bg-slate-700 disabled:opacity-40"
+                    >
+                      <Minus className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Direct Judge Winner Buttons */}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() =>
+                    void onJudgeRound('bidding_succeeded', Math.max(requiredCount, displayedAcceptedCount))
+                  }
+                  className="touch-target flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-emerald-400/60 bg-emerald-500/20 px-5 py-5 text-center transition hover:bg-emerald-500/30 disabled:opacity-50"
+                >
+                  <Trophy className="h-7 w-7 text-emerald-300" aria-hidden="true" />
+                  <span className="text-base font-black text-white">
+                    فاز {winningTeam.name}
+                  </span>
+                  <span className="text-xs font-bold text-emerald-200">
+                    أتمّ {requiredCount}+ إجابات (+{round.points} نقطة)
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() =>
+                    void onJudgeRound(
+                      'bidding_failed',
+                      Math.min(displayedAcceptedCount, Math.max(0, requiredCount - 1))
+                    )
+                  }
+                  className="touch-target flex flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-rose-400/60 bg-rose-500/20 px-5 py-5 text-center transition hover:bg-rose-500/30 disabled:opacity-50"
+                >
+                  <XCircle className="h-7 w-7 text-rose-300" aria-hidden="true" />
+                  <span className="text-base font-black text-white">
+                    النقاط لـ {opposingTeam.name}
+                  </span>
+                  <span className="text-xs font-bold text-rose-200">
+                    أخفق الفريق المجيب (+{round.points} للخصم)
+                  </span>
+                </button>
+              </div>
             </div>
 
-            <ul className="max-h-[24rem] flex-1 space-y-2 overflow-y-auto pr-1">
-              {[...round.answering.submissions].reverse().map((sub) => {
-                const isAccepted = sub.effectiveStatus === 'accepted';
-                const isDup = sub.effectiveStatus === 'duplicate';
-                return (
-                  <li
-                    key={sub.id}
-                    className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 ${
-                      isAccepted
-                        ? 'border-emerald-400/35 bg-emerald-500/10'
-                        : isDup
-                          ? 'border-amber-400/35 bg-amber-500/10'
-                          : 'border-rose-400/35 bg-rose-500/10'
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        {isAccepted ? (
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-                        ) : isDup ? (
-                          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
-                        ) : (
-                          <XCircle className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
-                        )}
-                        <span className="font-extrabold text-white">{sub.rawText}</span>
-                        {sub.matchedCanonicalAr && sub.matchedCanonicalAr !== sub.rawText && (
-                          <span className="text-xs text-emerald-300">
-                            ({sub.matchedCanonicalAr})
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-0.5 text-xs text-slate-300">{sub.reason}</p>
-                    </div>
+            {/* Judge Answer Reference Sheet + Optional Manual Typing Toggle */}
+            <div className="space-y-3 border-t border-white/10 pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowJudgeReference((v) => !v)}
+                  className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-400/10 px-3.5 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/20"
+                >
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {showJudgeReference
+                      ? 'إخفاء قائمة الحَكَم'
+                      : `إجابات معتمدة للحَكَم (${round.question.answers.length})`}
+                  </span>
+                </button>
 
-                    <div className="flex items-center gap-1.5">
-                      {!isAccepted && !isDup && (
-                        <button
-                          type="button"
-                          disabled={isBusy}
-                          onClick={() => void onOverrideAnswer(sub.id, 'accepted')}
-                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-400/20 px-2.5 py-1 text-xs font-bold text-emerald-200 hover:bg-emerald-400/35"
-                        >
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>قبول</span>
-                        </button>
-                      )}
-                      {isAccepted && (
-                        <button
-                          type="button"
-                          disabled={isBusy}
-                          onClick={() => void onOverrideAnswer(sub.id, 'rejected')}
-                          className="inline-flex items-center gap-1 rounded-lg bg-rose-400/20 px-2.5 py-1 text-xs font-bold text-rose-200 hover:bg-rose-400/35"
-                        >
-                          <X className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>رفض</span>
-                        </button>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowManualTyping((v) => !v)}
+                    className="touch-target rounded-xl border border-white/15 bg-slate-800 px-3 py-2 text-xs font-bold text-slate-300 hover:bg-slate-700"
+                  >
+                    {showManualTyping ? 'إخفاء الإدخال النصي' : 'تحقق نصي يدوي (اختياري)'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={isBusy}
+                    onClick={() => void onFinishEarly()}
+                    className="touch-target rounded-xl border border-rose-400/35 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-200 hover:bg-rose-500/20"
+                  >
+                    إنهاء مبكر
+                  </button>
+                </div>
+              </div>
+
+              {showJudgeReference && (
+                <div className="max-h-48 overflow-y-auto rounded-2xl border border-amber-400/25 bg-slate-950/85 p-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {round.question.answers.slice(0, 45).map((ans) => (
+                      <span
+                        key={ans.id}
+                        className="rounded-lg border border-white/10 bg-slate-900 px-2.5 py-1 text-xs font-semibold text-slate-200"
+                      >
+                        {ans.canonicalAr}
+                        {ans.canonicalEn ? ` (${ans.canonicalEn})` : ''}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {showManualTyping && (
+                <div className="space-y-3 rounded-2xl border border-white/10 bg-slate-950/60 p-3">
+                  <form onSubmit={handleAnswerSubmit} className="flex gap-2">
+                    <label htmlFor="answer-input" className="sr-only">
+                      أدخل الإجابة
+                    </label>
+                    <input
+                      ref={answerInputRef}
+                      id="answer-input"
+                      type="text"
+                      value={answerText}
+                      onChange={(e) => setAnswerText(e.target.value)}
+                      placeholder="تحقق نصي اختياري (عربي أو إنجليزي)..."
+                      className="min-w-0 flex-1 rounded-xl border border-amber-400/40 bg-slate-950 px-3.5 py-2.5 text-sm font-bold text-white placeholder:text-slate-400 focus:border-amber-400"
+                    />
+                    <button
+                      type="submit"
+                      disabled={isBusy || !answerText.trim()}
+                      className="touch-target inline-flex items-center gap-1.5 rounded-xl bg-emerald-400 px-4 py-2.5 text-sm font-black text-slate-950 transition hover:bg-emerald-300 disabled:opacity-50"
+                    >
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>تحقق</span>
+                    </button>
+                  </form>
+
+                  {round.answering.submissions.length > 0 && (
+                    <ul className="max-h-48 space-y-1.5 overflow-y-auto pr-1">
+                      {[...round.answering.submissions].reverse().map((sub) => {
+                        const isAccepted = sub.effectiveStatus === 'accepted';
+                        const isDup = sub.effectiveStatus === 'duplicate';
+                        return (
+                          <li
+                            key={sub.id}
+                            className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3 py-2 ${
+                              isAccepted
+                                ? 'border-emerald-400/35 bg-emerald-500/10'
+                                : isDup
+                                  ? 'border-amber-400/35 bg-amber-500/10'
+                                  : 'border-rose-400/35 bg-rose-500/10'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 text-xs">
+                              {isAccepted ? (
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                              ) : isDup ? (
+                                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                              ) : (
+                                <XCircle className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
+                              )}
+                              <span className="font-extrabold text-white">{sub.rawText}</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                              {!isAccepted && !isDup && (
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => void onOverrideAnswer(sub.id, 'accepted')}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-emerald-400/20 px-2 py-1 text-[11px] font-bold text-emerald-200"
+                                >
+                                  <Check className="h-3 w-3" aria-hidden="true" />
+                                  <span>قبول</span>
+                                </button>
+                              )}
+                              {isAccepted && (
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => void onOverrideAnswer(sub.id, 'rejected')}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-rose-400/20 px-2 py-1 text-[11px] font-bold text-rose-200"
+                                >
+                                  <X className="h-3 w-3" aria-hidden="true" />
+                                  <span>رفض</span>
+                                </button>
+                              )}
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </section>
       )}
@@ -661,16 +868,35 @@ export function RoundArena({
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setShowSampleAnswers((v) => !v)}
-                className="touch-target inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-800 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-slate-700"
-              >
-                <Eye className="h-4 w-4 text-amber-300" aria-hidden="true" />
-                <span>
-                  {showSampleAnswers ? 'إخفاء الإجابات المعتمدة' : 'عرض إجابات صحيحة معتمدة'}
-                </span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowSampleAnswers((v) => !v)}
+                  className="touch-target inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-800 px-4 py-2.5 text-sm font-bold text-slate-200 hover:bg-slate-700"
+                >
+                  <Eye className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                  <span>
+                    {showSampleAnswers ? 'إخفاء الإجابات المعتمدة' : 'عرض إجابات صحيحة معتمدة'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() =>
+                    void onJudgeRound(
+                      round.result!.succeeded ? 'bidding_failed' : 'bidding_succeeded'
+                    )
+                  }
+                  className="touch-target inline-flex items-center gap-2 rounded-xl border border-amber-400/35 bg-amber-400/10 px-4 py-2.5 text-sm font-bold text-amber-200 hover:bg-amber-400/20"
+                >
+                  <Gavel className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {round.result.succeeded
+                      ? `تبديل الحكم: نقاط لـ ${game.teams[round.result.biddingTeam === 'team1' ? 'team2' : 'team1'].name}`
+                      : `تبديل الحكم: فوز ${game.teams[round.result.biddingTeam].name}`}
+                  </span>
+                </button>
+              </div>
 
               <button
                 type="button"

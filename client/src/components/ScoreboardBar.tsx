@@ -1,5 +1,7 @@
-import { Clock, Crown, Flag, Settings } from 'lucide-react';
+import { useState } from 'react';
+import { Clock, Crown, Flag, Settings, Volume2, VolumeX } from 'lucide-react';
 import { GameState } from '@shared/types';
+import { isFeedbackEnabled, setFeedbackEnabled } from '../feedback';
 
 interface ScoreboardBarProps {
   game: GameState;
@@ -8,6 +10,12 @@ interface ScoreboardBarProps {
 }
 
 export function ScoreboardBar({ game, onOpenSettings, onEndGameEarly }: ScoreboardBarProps) {
+  const [soundOn, setSoundOn] = useState<boolean>(() => isFeedbackEnabled());
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setFeedbackEnabled(next);
+  };
   const { team1, team2 } = game.teams;
   const leader =
     team1.score > team2.score ? 'team1' : team2.score > team1.score ? 'team2' : 'draw';
@@ -38,6 +46,19 @@ export function ScoreboardBar({ game, onOpenSettings, onEndGameEarly }: Scoreboa
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={soundOn ? 'كتم الصوت والاهتزاز' : 'تفعيل الصوت والاهتزاز'}
+              title={soundOn ? 'الصوت والاهتزاز مفعلان' : 'الصوت والاهتزاز مكتومان'}
+              className="touch-target inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-800"
+            >
+              {soundOn ? (
+                <Volume2 className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              )}
+            </button>
             <button
               type="button"
               onClick={onOpenSettings}

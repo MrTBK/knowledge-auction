@@ -42,19 +42,58 @@ export default function App() {
     setResumableGame(latestInProgress);
   }, []);
 
-  // Native Android hardware/gesture Back navigation handler
+  const runAction = useCallback(async (fn: () => Promise<GameState>) => {
+    setErrorBanner(null);
+    setIsBusy(true);
+    try {
+      const updated = await fn();
+      setGame(updated);
+      if (updated.status === 'finished') {
+        saveActiveGameIdLocally(null);
+      } else {
+        saveActiveGameIdLocally(updated.id);
+      }
+    } catch (err) {
+      setErrorBanner(err instanceof Error ? err.message : 'حدث خطأ غير متوقع');
+    } finally {
+      setIsBusy(false);
+    }
+  }, []);
+
+  // Native Android hardware/gesture Back navigation handler (auto-pauses active countdown)
+  const openSettingsWithPause = useCallback(() => {
+    if (
+      game?.currentRound?.phase === 'answering' &&
+      !game.currentRound.answering.isPaused &&
+      !game.currentRound.answering.isFinished
+    ) {
+      void runAction(() => api.pauseRound(game.id));
+    }
+    settingsDialogRef.current?.showModal();
+  }, [game, runAction]);
+
+  const closeSettingsWithResume = useCallback(() => {
+    settingsDialogRef.current?.close();
+    if (game?.currentRound?.phase === 'answering' && game.currentRound.answering.isPaused) {
+      void runAction(() => api.resumeRound(game.id));
+    }
+  }, [game, runAction]);
+
   useEffect(() => {
     const handleAndroidBack = () => {
       if (endGameDialogRef.current?.open) {
         endGameDialogRef.current.close();
+        if (game?.currentRound?.phase === 'answering' && game.currentRound.answering.isPaused) {
+          void runAction(() => api.resumeRound(game.id));
+        }
         return;
       }
       if (settingsDialogRef.current?.open) {
-        settingsDialogRef.current.close();
+        closeSettingsWithResume();
         return;
       }
       if (screen === 'play' && game && game.status !== 'finished') {
-        settingsDialogRef.current?.showModal();
+        openSettingsWithPause();
         return;
       }
       if (screen !== 'menu') {
@@ -66,7 +105,31 @@ export default function App() {
     };
     window.addEventListener('android-back', handleAndroidBack);
     return () => window.removeEventListener('android-back', handleAndroidBack);
-  }, [screen, game, refreshMetadata]);
+  }, [screen, game, refreshMetadata, openSettingsWithPause, closeSettingsWithResume, runAction]);
+
+  // Auto-pause active countdown if host switches apps or turns off screen
+  useEffect(() => {
+    const pauseIfAnswering = () => {
+      if (
+        game?.currentRound?.phase === 'answering' &&
+        !game.currentRound.answering.isPaused &&
+        !game.currentRound.answering.isFinished
+      ) {
+        void runAction(() => api.pauseRound(game.id));
+      }
+    };
+    const handleVisibility = () => {
+      if (document.hidden) {
+        pauseIfAnswering();
+      }
+    };
+    window.addEventListener('android-pause', pauseIfAnswering);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      window.removeEventListener('android-pause', pauseIfAnswering);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [game, runAction]);
 
   useEffect(() => {
     const init = async () => {
@@ -88,24 +151,6 @@ export default function App() {
     };
     void init();
   }, [refreshMetadata]);
-
-  const runAction = useCallback(async (fn: () => Promise<GameState>) => {
-    setErrorBanner(null);
-    setIsBusy(true);
-    try {
-      const updated = await fn();
-      setGame(updated);
-      if (updated.status === 'finished') {
-        saveActiveGameIdLocally(null);
-      } else {
-        saveActiveGameIdLocally(updated.id);
-      }
-    } catch (err) {
-      setErrorBanner(err instanceof Error ? err.message : 'حدث خطأ غير متوقع');
-    } finally {
-      setIsBusy(false);
-    }
-  }, []);
 
   const handleStartGame = async (config: GameConfig) => {
     setIsBusy(true);
@@ -222,8 +267,17 @@ export default function App() {
             <>
               <ScoreboardBar
                 game={game}
-                onOpenSettings={() => settingsDialogRef.current?.showModal()}
-                onEndGameEarly={() => endGameDialogRef.current?.showModal()}
+                onOpenSettings={openSettingsWithPause}
+                onEndGameEarly={() => {
+                  if (
+                    game.currentRound?.phase === 'answering' &&
+                    !game.currentRound.answering.isPaused &&
+                    !game.currentRound.answering.isFinished
+                  ) {
+                    void runAction(() => api.pauseRound(game.id));
+                  }
+                  endGameDialogRef.current?.showModal();
+                }}
               />
 
               {game.currentRound ? (
@@ -244,6 +298,11 @@ export default function App() {
                   }
                   onOverrideAnswer={(submissionId, decision) =>
                     runAction(() => api.overrideAnswer(game.id, submissionId, decision))
+                  }
+                  onPauseTimer={() => runAction(() => api.pauseRound(game.id))}
+                  onResumeTimer={() => runAction(() => api.resumeRound(game.id))}
+                  onJudgeRound={(outcome, count) =>
+                    runAction(() => api.judgeRound(game.id, outcome, count))
                   }
                   onTimeout={() => runAction(() => api.timeoutRound(game.id))}
                   onFinishEarly={() => runAction(() => api.finishAnsweringEarly(game.id))}
@@ -301,7 +360,7 @@ export default function App() {
             <button
               type="button"
               autoFocus
-              onClick={() => settingsDialogRef.current?.close()}
+              onClick={closeSettingsWithResume}
               className="touch-target rounded-xl bg-amber-400 px-5 py-2 text-sm font-black text-slate-950 hover:bg-amber-300"
             >
               متابعة اللعب
@@ -323,7 +382,12 @@ export default function App() {
             <button
               type="button"
               autoFocus
-              onClick={() => endGameDialogRef.current?.close()}
+              onClick={() => {
+                endGameDialogRef.current?.close();
+                if (game?.currentRound?.phase === 'answering' && game.currentRound.answering.isPaused) {
+                  void runAction(() => api.resumeRound(game.id));
+                }
+              }}
               className="touch-target rounded-xl border border-white/15 bg-slate-800 px-5 py-2 text-sm font-bold text-white hover:bg-slate-700"
             >
               استمرار اللعب

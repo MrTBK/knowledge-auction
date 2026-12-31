@@ -163,6 +163,8 @@ export function startRound(
       endsAt: null,
       durationSeconds: game.config.timerSeconds,
       remainingSeconds: game.config.timerSeconds,
+      isPaused: false,
+      pausedAt: null,
       timerExpired: false,
       isFinished: false,
       submissions: [],
@@ -436,6 +438,8 @@ function transitionToAnswering(
         endsAt: nowMs + durationMs,
         durationSeconds: game.config.timerSeconds,
         remainingSeconds: game.config.timerSeconds,
+        isPaused: false,
+        pausedAt: null,
         timerExpired: false,
         isFinished: false,
         submissions: [],
@@ -613,7 +617,7 @@ export function submitAnswer(
   if (round.answering.isFinished || round.answering.timerExpired) {
     throw new Error('Answering phase has already ended');
   }
-  if (round.answering.endsAt !== null && nowMs > round.answering.endsAt) {
+  if (!round.answering.isPaused && round.answering.endsAt !== null && nowMs > round.answering.endsAt) {
     return expireAnsweringTimer(game, round.answering.endsAt);
   }
 
@@ -764,6 +768,158 @@ export function overrideSubmissionStatus(
   );
 }
 
+export function pauseAnsweringTimer(
+  game: GameState,
+  nowMs = Date.now()
+): GameState {
+  const round = game.currentRound;
+  if (!round || round.phase !== 'answering' || round.answering.isFinished) {
+    return game;
+  }
+  if (round.answering.isPaused) {
+    return game;
+  }
+  const remainingSeconds =
+    round.answering.endsAt !== null
+      ? Math.max(0, Math.ceil((round.answering.endsAt - nowMs) / 1000))
+      : round.answering.remainingSeconds;
+  const nowIso = new Date(nowMs).toISOString();
+  return {
+    ...game,
+    currentRound: {
+      ...round,
+      answering: {
+        ...round.answering,
+        remainingSeconds,
+        isPaused: true,
+        pausedAt: nowMs,
+      },
+    },
+    updatedAt: nowIso,
+  };
+}
+
+export function resumeAnsweringTimer(
+  game: GameState,
+  nowMs = Date.now()
+): GameState {
+  const round = game.currentRound;
+  if (!round || round.phase !== 'answering' || round.answering.isFinished) {
+    return game;
+  }
+  if (!round.answering.isPaused) {
+    return game;
+  }
+  const rem = Math.max(0, round.answering.remainingSeconds);
+  const nowIso = new Date(nowMs).toISOString();
+  return {
+    ...game,
+    currentRound: {
+      ...round,
+      answering: {
+        ...round.answering,
+        endsAt: nowMs + rem * 1000,
+        isPaused: false,
+        pausedAt: null,
+      },
+    },
+    updatedAt: nowIso,
+  };
+}
+
+export function resolveRoundByJudge(
+  game: GameState,
+  outcome: 'bidding_succeeded' | 'bidding_failed',
+  reportedCount?: number,
+  nowMs = Date.now()
+): GameState {
+  const round = game.currentRound;
+  if (!round) throw new Error('No active round');
+  if (round.phase !== 'answering' && round.phase !== 'round_result') {
+    throw new Error('Can only apply judge verdict during answering or round result');
+  }
+
+  const biddingTeam = round.auction.winningTeam!;
+  const requiredCount = round.auction.winningBid!;
+  const succeeded = outcome === 'bidding_succeeded';
+  const awardedTo = succeeded ? biddingTeam : getOpposingTeam(biddingTeam);
+  const typedCount = countAcceptedAnswers(round.answering.submissions);
+  const correctCount =
+    reportedCount !== undefined && Number.isInteger(reportedCount) && reportedCount >= 0
+      ? reportedCount
+      : succeeded
+        ? Math.max(requiredCount, typedCount)
+        : Math.min(typedCount, Math.max(0, requiredCount - 1));
+
+  const nowIso = new Date(nowMs).toISOString();
+  const updatedTeams = {
+    team1: { ...game.teams.team1 },
+    team2: { ...game.teams.team2 },
+  };
+
+  if (round.phase === 'round_result' && round.result?.scored) {
+    const prev = round.result;
+    updatedTeams[prev.awardedTo].score -= prev.pointsAwarded;
+    updatedTeams[prev.awardedTo].pointsEarned -= prev.pointsAwarded;
+    if (prev.succeeded) {
+      updatedTeams[prev.biddingTeam].successfulBids -= 1;
+    } else {
+      updatedTeams[prev.biddingTeam].failedBids -= 1;
+    }
+  }
+
+  updatedTeams[awardedTo].score += round.points;
+  updatedTeams[awardedTo].pointsEarned += round.points;
+  if (succeeded) {
+    updatedTeams[biddingTeam].successfulBids += 1;
+  } else {
+    updatedTeams[biddingTeam].failedBids += 1;
+  }
+
+  const remainingSeconds =
+    round.phase === 'answering'
+      ? round.answering.isPaused
+        ? round.answering.remainingSeconds
+        : round.answering.endsAt !== null
+          ? Math.max(0, Math.ceil((round.answering.endsAt - nowMs) / 1000))
+          : round.answering.remainingSeconds
+      : round.answering.remainingSeconds;
+
+  const newResult: RoundResult = {
+    succeeded,
+    biddingTeam,
+    awardedTo,
+    pointsAwarded: round.points,
+    correctCount,
+    requiredCount,
+    scored: true,
+    judgeDecision: outcome,
+    completedAt: nowIso,
+  };
+
+  return {
+    ...game,
+    teams: updatedTeams,
+    usedCombos: {
+      ...game.usedCombos,
+      [comboKey(round.categoryId, round.difficulty)]: true,
+    },
+    currentRound: {
+      ...round,
+      phase: 'round_result',
+      answering: {
+        ...round.answering,
+        remainingSeconds,
+        isPaused: false,
+        pausedAt: null,
+        isFinished: true,
+      },
+      result: newResult,
+    },
+    updatedAt: nowIso,
+  };
+}
+
 export function expireAnsweringTimer(
   game: GameState,
   nowMs = Date.now()
@@ -771,6 +927,7 @@ export function expireAnsweringTimer(
   const round = game.currentRound;
   if (!round) throw new Error('No active round');
   if (round.phase !== 'answering') return game;
+  if (round.answering.isPaused) return game;
   if (round.result?.scored) return game;
 
   return finalizeAnsweringRound(game, true, nowMs);

@@ -8,9 +8,12 @@ import {
   getGameWinner,
   overrideSubmissionStatus,
   passAuction,
+  pauseAnsweringTimer,
   placeBid,
   replaceRoundQuestion,
+  resolveRoundByJudge,
   restartRoundAuction,
+  resumeAnsweringTimer,
   startRound,
   submitAnswer,
 } from '@shared/engine';
@@ -50,6 +53,7 @@ export interface AndroidDbInterface {
   saveGameJson(gameJson: string, winner: string): void;
   deleteGame(id: string): boolean;
   minimizeApp?: () => void;
+  vibrateMs?: (ms: number) => void;
 }
 
 declare global {
@@ -88,7 +92,11 @@ function persistGame(game: GameState): GameState {
 }
 
 function syncRemainingTimer(game: GameState): GameState {
-  if (game.currentRound?.phase === 'answering' && game.currentRound.answering.endsAt !== null) {
+  if (
+    game.currentRound?.phase === 'answering' &&
+    !game.currentRound.answering.isPaused &&
+    game.currentRound.answering.endsAt !== null
+  ) {
     const rem = Math.max(0, Math.ceil((game.currentRound.answering.endsAt - Date.now()) / 1000));
     game.currentRound.answering.remainingSeconds = rem;
   }
@@ -265,6 +273,18 @@ export const androidApi = {
 
   finishAnsweringEarly: async (gameId: string) =>
     persistGame(finishAnsweringEarly(loadGameOrThrow(gameId))),
+
+  pauseRound: async (gameId: string) =>
+    persistGame(pauseAnsweringTimer(loadGameOrThrow(gameId))),
+
+  resumeRound: async (gameId: string) =>
+    persistGame(resumeAnsweringTimer(loadGameOrThrow(gameId))),
+
+  judgeRound: async (
+    gameId: string,
+    outcome: 'bidding_succeeded' | 'bidding_failed',
+    reportedCount?: number
+  ) => persistGame(resolveRoundByJudge(loadGameOrThrow(gameId), outcome, reportedCount)),
 
   completeRound: async (gameId: string) =>
     persistGame(completeRoundAndReturnToBoard(loadGameOrThrow(gameId))),

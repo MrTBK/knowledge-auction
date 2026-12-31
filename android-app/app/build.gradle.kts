@@ -16,11 +16,14 @@ val envKeystorePath = System.getenv("KA_KEYSTORE_PATH") ?: keystoreProps.getProp
 val envKeystorePass = System.getenv("KA_KEYSTORE_PASSWORD") ?: keystoreProps.getProperty("storePassword")
 val envKeyAlias = System.getenv("KA_KEY_ALIAS") ?: keystoreProps.getProperty("keyAlias")
 val envKeyPass = System.getenv("KA_KEY_PASSWORD") ?: keystoreProps.getProperty("keyPassword")
-val hasCustomSigning = !envKeystorePath.isNullOrBlank() &&
+val keystoreFile = if (!envKeystorePath.isNullOrBlank()) {
+  if (file(envKeystorePath).exists()) file(envKeystorePath) else rootProject.file(envKeystorePath)
+} else null
+val hasCustomSigning = keystoreFile != null &&
   !envKeystorePass.isNullOrBlank() &&
   !envKeyAlias.isNullOrBlank() &&
   !envKeyPass.isNullOrBlank() &&
-  file(envKeystorePath).exists()
+  keystoreFile.exists()
 
 android {
   namespace = "com.knowledgeauction.app"
@@ -29,14 +32,14 @@ android {
     applicationId = "com.knowledgeauction.app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 2
-    versionName = "2.0.0"
+    versionCode = 3
+    versionName = "2.1.0"
   }
 
   signingConfigs {
     if (hasCustomSigning) {
       create("release") {
-        storeFile = file(envKeystorePath!!)
+        storeFile = keystoreFile!!
         storePassword = envKeystorePass
         keyAlias = envKeyAlias
         keyPassword = envKeyPass

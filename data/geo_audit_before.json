@@ -1,0 +1,2423 @@
+{
+  "totalQuestions": 6309,
+  "categoriesCount": 61,
+  "geoScopedQuestions": 4219,
+  "globalOrNonGeoQuestions": 2090,
+  "regionalDistribution": {
+    "Africa": {
+      "count": 283.0,
+      "actualSharePct": 6.71,
+      "targetSharePct": 20.0,
+      "deltaPct": -13.29
+    },
+    "Asia": {
+      "count": 815.0,
+      "actualSharePct": 19.32,
+      "targetSharePct": 20.0,
+      "deltaPct": -0.68
+    },
+    "Europe": {
+      "count": 1631.0,
+      "actualSharePct": 38.66,
+      "targetSharePct": 20.0,
+      "deltaPct": 18.66
+    },
+    "North America": {
+      "count": 318.0,
+      "actualSharePct": 7.54,
+      "targetSharePct": 12.0,
+      "deltaPct": -4.46
+    },
+    "South America": {
+      "count": 189.0,
+      "actualSharePct": 4.48,
+      "targetSharePct": 12.0,
+      "deltaPct": -7.52
+    },
+    "Middle East & Arab World": {
+      "count": 852.0,
+      "actualSharePct": 20.19,
+      "targetSharePct": 10.0,
+      "deltaPct": 10.19
+    },
+    "Oceania": {
+      "count": 131.0,
+      "actualSharePct": 3.11,
+      "targetSharePct": 6.0,
+      "deltaPct": -2.89
+    }
+  },
+  "topCountries": [
+    {
+      "country": "United Kingdom",
+      "count": 181
+    },
+    {
+      "country": "Tunisia",
+      "count": 168
+    },
+    {
+      "country": "Germany",
+      "count": 156
+    },
+    {
+      "country": "Russia",
+      "count": 153
+    },
+    {
+      "country": "United States",
+      "count": 137
+    },
+    {
+      "country": "Italy",
+      "count": 126
+    },
+    {
+      "country": "France",
+      "count": 121
+    },
+    {
+      "country": "Japan",
+      "count": 96
+    },
+    {
+      "country": "Canada",
+      "count": 87
+    },
+    {
+      "country": "Spain",
+      "count": 83
+    },
+    {
+      "country": "China",
+      "count": 80
+    },
+    {
+      "country": "Netherlands",
+      "count": 72
+    },
+    {
+      "country": "Turkey",
+      "count": 70
+    },
+    {
+      "country": "India",
+      "count": 69
+    },
+    {
+      "country": "Australia",
+      "count": 68
+    },
+    {
+      "country": "Sweden",
+      "count": 63
+    },
+    {
+      "country": "Austria",
+      "count": 58
+    },
+    {
+      "country": "Egypt",
+      "count": 56
+    },
+    {
+      "country": "Switzerland",
+      "count": 55
+    },
+    {
+      "country": "Israel",
+      "count": 54
+    },
+    {
+      "country": "Algeria",
+      "count": 53
+    },
+    {
+      "country": "Iran",
+      "count": 53
+    },
+    {
+      "country": "Belgium",
+      "count": 48
+    },
+    {
+      "country": "Poland",
+      "count": 48
+    },
+    {
+      "country": "Indonesia",
+      "count": 48
+    },
+    {
+      "country": "Brazil",
+      "count": 47
+    },
+    {
+      "country": "Morocco",
+      "count": 47
+    },
+    {
+      "country": "Saudi Arabia",
+      "count": 42
+    },
+    {
+      "country": "Denmark",
+      "count": 41
+    },
+    {
+      "country": "Argentina",
+      "count": 40
+    }
+  ],
+  "flaggedCategoriesCount": 35,
+  "flaggedCategories": [
+    {
+      "categoryId": "food",
+      "flags": [
+        "Africa under-represented (7.1%)"
+      ]
+    },
+    {
+      "categoryId": "football",
+      "flags": [
+        "Europe over-represented (43.8%)"
+      ]
+    },
+    {
+      "categoryId": "general-knowledge",
+      "flags": [
+        "Europe over-represented (41.8%)",
+        "Africa under-represented (4.5%)"
+      ]
+    },
+    {
+      "categoryId": "history",
+      "flags": [
+        "Europe over-represented (45.3%)",
+        "Africa under-represented (3.1%)"
+      ]
+    },
+    {
+      "categoryId": "science",
+      "flags": [
+        "Europe over-represented (78.6%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "movies-series",
+      "flags": [
+        "Europe over-represented (58.8%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "music",
+      "flags": [
+        "Europe over-represented (63.8%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "sports",
+      "flags": [
+        "Africa under-represented (7.1%)"
+      ]
+    },
+    {
+      "categoryId": "animals",
+      "flags": [
+        "High concentration in United Kingdom: 4/19 (33.3% of geo-scoped)"
+      ]
+    },
+    {
+      "categoryId": "inventions",
+      "flags": [
+        "Europe over-represented (77.3%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "famous-people",
+      "flags": [
+        "Europe over-represented (68.9%)",
+        "Africa under-represented (0.6%)"
+      ]
+    },
+    {
+      "categoryId": "brands-logos",
+      "flags": [
+        "Europe over-represented (58.9%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "video-games",
+      "flags": [
+        "Europe over-represented (50.0%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "internet-social-media",
+      "flags": [
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "cars-automobiles",
+      "flags": [
+        "Europe over-represented (50.0%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "space-astronomy",
+      "flags": [
+        "Europe over-represented (55.6%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "mathematics",
+      "flags": [
+        "Europe over-represented (77.4%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "books-literature",
+      "flags": [
+        "Europe over-represented (73.9%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "art-painting",
+      "flags": [
+        "Europe over-represented (51.0%)",
+        "Africa under-represented (1.4%)"
+      ]
+    },
+    {
+      "categoryId": "fashion",
+      "flags": [
+        "Europe over-represented (58.1%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "business-economy",
+      "flags": [
+        "Europe over-represented (45.6%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "basketball",
+      "flags": [
+        "Europe over-represented (52.2%)",
+        "Africa under-represented (3.5%)"
+      ]
+    },
+    {
+      "categoryId": "formula-1",
+      "flags": [
+        "Europe over-represented (63.8%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "tennis",
+      "flags": [
+        "Europe over-represented (58.3%)",
+        "Africa under-represented (2.1%)"
+      ]
+    },
+    {
+      "categoryId": "desserts",
+      "flags": [
+        "Europe over-represented (36.8%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "cooking-recipes",
+      "flags": [
+        "Africa under-represented (7.1%)"
+      ]
+    },
+    {
+      "categoryId": "drinks",
+      "flags": [
+        "Europe over-represented (38.1%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "education",
+      "flags": [
+        "Africa under-represented (6.7%)"
+      ]
+    },
+    {
+      "categoryId": "architecture",
+      "flags": [
+        "Europe over-represented (44.2%)",
+        "Africa under-represented (1.2%)"
+      ]
+    },
+    {
+      "categoryId": "famous-landmarks",
+      "flags": [
+        "Europe over-represented (33.1%)",
+        "Africa under-represented (1.9%)"
+      ]
+    },
+    {
+      "categoryId": "olympic-games",
+      "flags": [
+        "Africa under-represented (7.1%)"
+      ]
+    },
+    {
+      "categoryId": "history-of-technology",
+      "flags": [
+        "Europe over-represented (73.9%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "car-brands",
+      "flags": [
+        "Europe over-represented (54.2%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "motorsports",
+      "flags": [
+        "Europe over-represented (64.7%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    {
+      "categoryId": "f1-teams-drivers",
+      "flags": [
+        "Europe over-represented (73.3%)",
+        "Africa under-represented (6.7%)"
+      ]
+    }
+  ],
+  "perCategory": {
+    "food": {
+      "total": 33,
+      "geoScoped": 28,
+      "globalOrNonGeo": 5,
+      "regionPct": {
+        "Africa": 7.1,
+        "Asia": 42.9,
+        "Europe": 14.3,
+        "North America": 14.3,
+        "South America": 0.0,
+        "Middle East & Arab World": 21.4,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Indonesia",
+          "count": 2
+        },
+        {
+          "country": "Turkey",
+          "count": 2
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Italy",
+          "count": 2
+        },
+        {
+          "country": "Algeria",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Africa under-represented (7.1%)"
+      ]
+    },
+    "football": {
+      "total": 270,
+      "geoScoped": 208,
+      "globalOrNonGeo": 62,
+      "regionPct": {
+        "Africa": 11.5,
+        "Asia": 13.5,
+        "Europe": 43.8,
+        "North America": 6.2,
+        "South America": 10.6,
+        "Middle East & Arab World": 12.5,
+        "Oceania": 1.9
+      },
+      "topCountries": [
+        {
+          "country": "Germany",
+          "count": 5
+        },
+        {
+          "country": "Tunisia",
+          "count": 4
+        },
+        {
+          "country": "United Kingdom",
+          "count": 4
+        },
+        {
+          "country": "Italy",
+          "count": 4
+        },
+        {
+          "country": "Netherlands",
+          "count": 4
+        }
+      ],
+      "flags": [
+        "Europe over-represented (43.8%)"
+      ]
+    },
+    "general-knowledge": {
+      "total": 257,
+      "geoScoped": 201,
+      "globalOrNonGeo": 56,
+      "regionPct": {
+        "Africa": 4.5,
+        "Asia": 18.9,
+        "Europe": 41.8,
+        "North America": 6.0,
+        "South America": 5.0,
+        "Middle East & Arab World": 20.9,
+        "Oceania": 3.0
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 9
+        },
+        {
+          "country": "Germany",
+          "count": 8
+        },
+        {
+          "country": "Russia",
+          "count": 7
+        },
+        {
+          "country": "Netherlands",
+          "count": 7
+        },
+        {
+          "country": "France",
+          "count": 5
+        }
+      ],
+      "flags": [
+        "Europe over-represented (41.8%)",
+        "Africa under-represented (4.5%)"
+      ]
+    },
+    "history": {
+      "total": 226,
+      "geoScoped": 128,
+      "globalOrNonGeo": 98,
+      "regionPct": {
+        "Africa": 3.1,
+        "Asia": 21.9,
+        "Europe": 45.3,
+        "North America": 5.5,
+        "South America": 2.3,
+        "Middle East & Arab World": 20.3,
+        "Oceania": 1.6
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 6
+        },
+        {
+          "country": "Russia",
+          "count": 6
+        },
+        {
+          "country": "France",
+          "count": 4
+        },
+        {
+          "country": "Spain",
+          "count": 4
+        },
+        {
+          "country": "Turkey",
+          "count": 4
+        }
+      ],
+      "flags": [
+        "Europe over-represented (45.3%)",
+        "Africa under-represented (3.1%)"
+      ]
+    },
+    "science": {
+      "total": 123,
+      "geoScoped": 28,
+      "globalOrNonGeo": 95,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 78.6,
+        "North America": 14.3,
+        "South America": 0.0,
+        "Middle East & Arab World": 7.1,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 6
+        },
+        {
+          "country": "Russia",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Germany",
+          "count": 2
+        },
+        {
+          "country": "France",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (78.6%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "geography": {
+      "total": 502,
+      "geoScoped": 462,
+      "globalOrNonGeo": 40,
+      "regionPct": {
+        "Africa": 16.7,
+        "Asia": 23.8,
+        "Europe": 26.4,
+        "North America": 8.7,
+        "South America": 8.0,
+        "Middle East & Arab World": 11.7,
+        "Oceania": 4.8
+      },
+      "topCountries": [
+        {
+          "country": "Russia",
+          "count": 11
+        },
+        {
+          "country": "United States",
+          "count": 10
+        },
+        {
+          "country": "Germany",
+          "count": 8
+        },
+        {
+          "country": "China",
+          "count": 8
+        },
+        {
+          "country": "Turkey",
+          "count": 8
+        }
+      ],
+      "flags": []
+    },
+    "movies-series": {
+      "total": 225,
+      "geoScoped": 102,
+      "globalOrNonGeo": 123,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 17.6,
+        "Europe": 58.8,
+        "North America": 10.8,
+        "South America": 5.9,
+        "Middle East & Arab World": 2.0,
+        "Oceania": 4.9
+      },
+      "topCountries": [
+        {
+          "country": "Germany",
+          "count": 12
+        },
+        {
+          "country": "Italy",
+          "count": 8
+        },
+        {
+          "country": "Russia",
+          "count": 7
+        },
+        {
+          "country": "United Kingdom",
+          "count": 6
+        },
+        {
+          "country": "United States",
+          "count": 5
+        }
+      ],
+      "flags": [
+        "Europe over-represented (58.8%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "music": {
+      "total": 204,
+      "geoScoped": 80,
+      "globalOrNonGeo": 124,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 15.0,
+        "Europe": 63.8,
+        "North America": 13.8,
+        "South America": 2.5,
+        "Middle East & Arab World": 3.8,
+        "Oceania": 1.2
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 6
+        },
+        {
+          "country": "Germany",
+          "count": 6
+        },
+        {
+          "country": "United States",
+          "count": 5
+        },
+        {
+          "country": "France",
+          "count": 5
+        },
+        {
+          "country": "Italy",
+          "count": 5
+        }
+      ],
+      "flags": [
+        "Europe over-represented (63.8%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "sports": {
+      "total": 87,
+      "geoScoped": 84,
+      "globalOrNonGeo": 3,
+      "regionPct": {
+        "Africa": 7.1,
+        "Asia": 23.8,
+        "Europe": 21.4,
+        "North America": 4.8,
+        "South America": 7.1,
+        "Middle East & Arab World": 33.3,
+        "Oceania": 2.4
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "United Kingdom",
+          "count": 2
+        },
+        {
+          "country": "Algeria",
+          "count": 2
+        },
+        {
+          "country": "Iraq",
+          "count": 2
+        },
+        {
+          "country": "Iran",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Africa under-represented (7.1%)"
+      ]
+    },
+    "riddles": {
+      "total": 19,
+      "geoScoped": 0,
+      "globalOrNonGeo": 19,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "technology": {
+      "total": 39,
+      "geoScoped": 3,
+      "globalOrNonGeo": 36,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 100.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 3
+        }
+      ],
+      "flags": []
+    },
+    "animals": {
+      "total": 19,
+      "geoScoped": 12,
+      "globalOrNonGeo": 7,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 8.3,
+        "Europe": 66.7,
+        "North America": 25.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 3
+        },
+        {
+          "country": "Germany",
+          "count": 2
+        },
+        {
+          "country": "France",
+          "count": 1
+        },
+        {
+          "country": "Russia",
+          "count": 1
+        }
+      ],
+      "flags": [
+        "High concentration in United Kingdom: 4/19 (33.3% of geo-scoped)"
+      ]
+    },
+    "countries-capitals": {
+      "total": 34,
+      "geoScoped": 23,
+      "globalOrNonGeo": 11,
+      "regionPct": {
+        "Africa": 26.1,
+        "Asia": 21.7,
+        "Europe": 21.7,
+        "North America": 8.7,
+        "South America": 8.7,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 13.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "inventions": {
+      "total": 77,
+      "geoScoped": 44,
+      "globalOrNonGeo": 33,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 9.1,
+        "Europe": 77.3,
+        "North America": 9.1,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 4.5
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 6
+        },
+        {
+          "country": "Russia",
+          "count": 6
+        },
+        {
+          "country": "Italy",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Germany",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (77.3%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "famous-people": {
+      "total": 282,
+      "geoScoped": 167,
+      "globalOrNonGeo": 115,
+      "regionPct": {
+        "Africa": 0.6,
+        "Asia": 15.6,
+        "Europe": 68.9,
+        "North America": 6.6,
+        "South America": 3.0,
+        "Middle East & Arab World": 1.8,
+        "Oceania": 3.6
+      },
+      "topCountries": [
+        {
+          "country": "Germany",
+          "count": 18
+        },
+        {
+          "country": "United Kingdom",
+          "count": 17
+        },
+        {
+          "country": "Russia",
+          "count": 14
+        },
+        {
+          "country": "France",
+          "count": 8
+        },
+        {
+          "country": "Italy",
+          "count": 8
+        }
+      ],
+      "flags": [
+        "Europe over-represented (68.9%)",
+        "Africa under-represented (0.6%)"
+      ]
+    },
+    "brands-logos": {
+      "total": 162,
+      "geoScoped": 73,
+      "globalOrNonGeo": 89,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 26.0,
+        "Europe": 58.9,
+        "North America": 8.2,
+        "South America": 2.7,
+        "Middle East & Arab World": 1.4,
+        "Oceania": 2.7
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 4
+        },
+        {
+          "country": "Germany",
+          "count": 3
+        },
+        {
+          "country": "Japan",
+          "count": 3
+        },
+        {
+          "country": "United Kingdom",
+          "count": 3
+        },
+        {
+          "country": "France",
+          "count": 3
+        }
+      ],
+      "flags": [
+        "Europe over-represented (58.9%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "video-games": {
+      "total": 103,
+      "geoScoped": 36,
+      "globalOrNonGeo": 67,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 22.2,
+        "Europe": 50.0,
+        "North America": 19.4,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 8.3
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 4
+        },
+        {
+          "country": "Japan",
+          "count": 4
+        },
+        {
+          "country": "United Kingdom",
+          "count": 3
+        },
+        {
+          "country": "Canada",
+          "count": 3
+        },
+        {
+          "country": "France",
+          "count": 3
+        }
+      ],
+      "flags": [
+        "Europe over-represented (50.0%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "internet-social-media": {
+      "total": 53,
+      "geoScoped": 25,
+      "globalOrNonGeo": 28,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 32.0,
+        "Europe": 32.0,
+        "North America": 24.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 4.0,
+        "Oceania": 8.0
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 4
+        },
+        {
+          "country": "United Kingdom",
+          "count": 2
+        },
+        {
+          "country": "Germany",
+          "count": 2
+        },
+        {
+          "country": "China",
+          "count": 2
+        },
+        {
+          "country": "Canada",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "cars-automobiles": {
+      "total": 95,
+      "geoScoped": 18,
+      "globalOrNonGeo": 77,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 33.3,
+        "Europe": 50.0,
+        "North America": 16.7,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 3
+        },
+        {
+          "country": "United Kingdom",
+          "count": 3
+        },
+        {
+          "country": "Japan",
+          "count": 3
+        },
+        {
+          "country": "Germany",
+          "count": 2
+        },
+        {
+          "country": "China",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (50.0%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "space-astronomy": {
+      "total": 42,
+      "geoScoped": 18,
+      "globalOrNonGeo": 24,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 22.2,
+        "Europe": 55.6,
+        "North America": 22.2,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Russia",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "China",
+          "count": 2
+        },
+        {
+          "country": "Canada",
+          "count": 2
+        },
+        {
+          "country": "Japan",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (55.6%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "human-body": {
+      "total": 8,
+      "geoScoped": 0,
+      "globalOrNonGeo": 8,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "nature-environment": {
+      "total": 40,
+      "geoScoped": 34,
+      "globalOrNonGeo": 6,
+      "regionPct": {
+        "Africa": 17.6,
+        "Asia": 11.8,
+        "Europe": 11.8,
+        "North America": 11.8,
+        "South America": 17.6,
+        "Middle East & Arab World": 23.5,
+        "Oceania": 5.9
+      },
+      "topCountries": [
+        {
+          "country": "Australia",
+          "count": 2
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Brazil",
+          "count": 2
+        },
+        {
+          "country": "Israel",
+          "count": 2
+        },
+        {
+          "country": "India",
+          "count": 2
+        }
+      ],
+      "flags": []
+    },
+    "mathematics": {
+      "total": 108,
+      "geoScoped": 62,
+      "globalOrNonGeo": 46,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 9.7,
+        "Europe": 77.4,
+        "North America": 6.5,
+        "South America": 0.0,
+        "Middle East & Arab World": 3.2,
+        "Oceania": 3.2
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 8
+        },
+        {
+          "country": "Germany",
+          "count": 6
+        },
+        {
+          "country": "Russia",
+          "count": 6
+        },
+        {
+          "country": "France",
+          "count": 4
+        },
+        {
+          "country": "Italy",
+          "count": 4
+        }
+      ],
+      "flags": [
+        "Europe over-represented (77.4%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "languages-words": {
+      "total": 232,
+      "geoScoped": 215,
+      "globalOrNonGeo": 17,
+      "regionPct": {
+        "Africa": 22.8,
+        "Asia": 28.4,
+        "Europe": 21.4,
+        "North America": 3.7,
+        "South America": 2.3,
+        "Middle East & Arab World": 18.1,
+        "Oceania": 3.3
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 3
+        },
+        {
+          "country": "Russia",
+          "count": 3
+        },
+        {
+          "country": "India",
+          "count": 3
+        },
+        {
+          "country": "Iran",
+          "count": 3
+        },
+        {
+          "country": "Indonesia",
+          "count": 3
+        }
+      ],
+      "flags": []
+    },
+    "books-literature": {
+      "total": 271,
+      "geoScoped": 111,
+      "globalOrNonGeo": 160,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 12.6,
+        "Europe": 73.9,
+        "North America": 7.2,
+        "South America": 2.7,
+        "Middle East & Arab World": 2.7,
+        "Oceania": 0.9
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 16
+        },
+        {
+          "country": "Germany",
+          "count": 11
+        },
+        {
+          "country": "Russia",
+          "count": 11
+        },
+        {
+          "country": "France",
+          "count": 7
+        },
+        {
+          "country": "Italy",
+          "count": 7
+        }
+      ],
+      "flags": [
+        "Europe over-represented (73.9%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "art-painting": {
+      "total": 201,
+      "geoScoped": 147,
+      "globalOrNonGeo": 54,
+      "regionPct": {
+        "Africa": 1.4,
+        "Asia": 15.0,
+        "Europe": 51.0,
+        "North America": 6.8,
+        "South America": 4.1,
+        "Middle East & Arab World": 20.4,
+        "Oceania": 1.4
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 8
+        },
+        {
+          "country": "Russia",
+          "count": 8
+        },
+        {
+          "country": "Germany",
+          "count": 7
+        },
+        {
+          "country": "Netherlands",
+          "count": 7
+        },
+        {
+          "country": "Italy",
+          "count": 6
+        }
+      ],
+      "flags": [
+        "Europe over-represented (51.0%)",
+        "Africa under-represented (1.4%)"
+      ]
+    },
+    "fashion": {
+      "total": 34,
+      "geoScoped": 31,
+      "globalOrNonGeo": 3,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 12.9,
+        "Europe": 58.1,
+        "North America": 12.9,
+        "South America": 0.0,
+        "Middle East & Arab World": 9.7,
+        "Oceania": 6.5
+      },
+      "topCountries": [
+        {
+          "country": "Italy",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "United Kingdom",
+          "count": 2
+        },
+        {
+          "country": "France",
+          "count": 2
+        },
+        {
+          "country": "Japan",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (58.1%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "world-traditions": {
+      "total": 12,
+      "geoScoped": 11,
+      "globalOrNonGeo": 1,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 9.1,
+        "South America": 0.0,
+        "Middle East & Arab World": 90.9,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Morocco",
+          "count": 2
+        },
+        {
+          "country": "Saudi Arabia",
+          "count": 2
+        },
+        {
+          "country": "Palestine",
+          "count": 2
+        },
+        {
+          "country": "Tunisia",
+          "count": 2
+        },
+        {
+          "country": "Algeria",
+          "count": 1
+        }
+      ],
+      "flags": []
+    },
+    "mythology": {
+      "total": 9,
+      "geoScoped": 0,
+      "globalOrNonGeo": 9,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "business-economy": {
+      "total": 157,
+      "geoScoped": 103,
+      "globalOrNonGeo": 54,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 24.3,
+        "Europe": 45.6,
+        "North America": 5.8,
+        "South America": 1.9,
+        "Middle East & Arab World": 20.4,
+        "Oceania": 1.9
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 4
+        },
+        {
+          "country": "Germany",
+          "count": 3
+        },
+        {
+          "country": "Japan",
+          "count": 3
+        },
+        {
+          "country": "United Kingdom",
+          "count": 3
+        },
+        {
+          "country": "Italy",
+          "count": 3
+        }
+      ],
+      "flags": [
+        "Europe over-represented (45.6%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "tunisia": {
+      "total": 133,
+      "geoScoped": 123,
+      "globalOrNonGeo": 10,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 100.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Tunisia",
+          "count": 123
+        }
+      ],
+      "flags": []
+    },
+    "arab-world": {
+      "total": 176,
+      "geoScoped": 166,
+      "globalOrNonGeo": 10,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 100.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Egypt",
+          "count": 6
+        },
+        {
+          "country": "Algeria",
+          "count": 5
+        },
+        {
+          "country": "Jordan",
+          "count": 4
+        },
+        {
+          "country": "Iraq",
+          "count": 4
+        },
+        {
+          "country": "Yemen",
+          "count": 3
+        }
+      ],
+      "flags": []
+    },
+    "world-records": {
+      "total": 316,
+      "geoScoped": 288,
+      "globalOrNonGeo": 28,
+      "regionPct": {
+        "Africa": 13.5,
+        "Asia": 25.7,
+        "Europe": 26.7,
+        "North America": 8.0,
+        "South America": 5.9,
+        "Middle East & Arab World": 13.5,
+        "Oceania": 6.6
+      },
+      "topCountries": [
+        {
+          "country": "Russia",
+          "count": 7
+        },
+        {
+          "country": "United States",
+          "count": 6
+        },
+        {
+          "country": "Turkey",
+          "count": 6
+        },
+        {
+          "country": "China",
+          "count": 6
+        },
+        {
+          "country": "Canada",
+          "count": 5
+        }
+      ],
+      "flags": []
+    },
+    "basketball": {
+      "total": 153,
+      "geoScoped": 115,
+      "globalOrNonGeo": 38,
+      "regionPct": {
+        "Africa": 3.5,
+        "Asia": 17.4,
+        "Europe": 52.2,
+        "North America": 8.7,
+        "South America": 6.1,
+        "Middle East & Arab World": 8.7,
+        "Oceania": 3.5
+      },
+      "topCountries": [
+        {
+          "country": "Russia",
+          "count": 6
+        },
+        {
+          "country": "United States",
+          "count": 4
+        },
+        {
+          "country": "Germany",
+          "count": 4
+        },
+        {
+          "country": "Spain",
+          "count": 4
+        },
+        {
+          "country": "Italy",
+          "count": 4
+        }
+      ],
+      "flags": [
+        "Europe over-represented (52.2%)",
+        "Africa under-represented (3.5%)"
+      ]
+    },
+    "formula-1": {
+      "total": 72,
+      "geoScoped": 47,
+      "globalOrNonGeo": 25,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 4.3,
+        "Europe": 63.8,
+        "North America": 12.8,
+        "South America": 10.6,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 8.5
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 5
+        },
+        {
+          "country": "Italy",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 3
+        },
+        {
+          "country": "France",
+          "count": 3
+        },
+        {
+          "country": "Brazil",
+          "count": 3
+        }
+      ],
+      "flags": [
+        "Europe over-represented (63.8%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "tennis": {
+      "total": 124,
+      "geoScoped": 96,
+      "globalOrNonGeo": 28,
+      "regionPct": {
+        "Africa": 2.1,
+        "Asia": 14.6,
+        "Europe": 58.3,
+        "North America": 6.2,
+        "South America": 14.6,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 4.2
+      },
+      "topCountries": [
+        {
+          "country": "Germany",
+          "count": 4
+        },
+        {
+          "country": "United Kingdom",
+          "count": 4
+        },
+        {
+          "country": "Russia",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Australia",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (58.3%)",
+        "Africa under-represented (2.1%)"
+      ]
+    },
+    "desserts": {
+      "total": 24,
+      "geoScoped": 19,
+      "globalOrNonGeo": 5,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 42.1,
+        "Europe": 36.8,
+        "North America": 10.5,
+        "South America": 0.0,
+        "Middle East & Arab World": 10.5,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "France",
+          "count": 4
+        },
+        {
+          "country": "Turkey",
+          "count": 2
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Algeria",
+          "count": 2
+        },
+        {
+          "country": "China",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (36.8%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "cooking-recipes": {
+      "total": 35,
+      "geoScoped": 28,
+      "globalOrNonGeo": 7,
+      "regionPct": {
+        "Africa": 7.1,
+        "Asia": 42.9,
+        "Europe": 14.3,
+        "North America": 14.3,
+        "South America": 0.0,
+        "Middle East & Arab World": 21.4,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Indonesia",
+          "count": 2
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Turkey",
+          "count": 2
+        },
+        {
+          "country": "Italy",
+          "count": 2
+        },
+        {
+          "country": "Algeria",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Africa under-represented (7.1%)"
+      ]
+    },
+    "drinks": {
+      "total": 28,
+      "geoScoped": 21,
+      "globalOrNonGeo": 7,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 47.6,
+        "Europe": 38.1,
+        "North America": 9.5,
+        "South America": 0.0,
+        "Middle East & Arab World": 4.8,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Indonesia",
+          "count": 3
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "France",
+          "count": 2
+        },
+        {
+          "country": "Italy",
+          "count": 2
+        },
+        {
+          "country": "India",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (38.1%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "professions": {
+      "total": 6,
+      "geoScoped": 0,
+      "globalOrNonGeo": 6,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "education": {
+      "total": 151,
+      "geoScoped": 120,
+      "globalOrNonGeo": 31,
+      "regionPct": {
+        "Africa": 6.7,
+        "Asia": 26.7,
+        "Europe": 28.3,
+        "North America": 10.0,
+        "South America": 5.0,
+        "Middle East & Arab World": 23.3,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Russia",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Japan",
+          "count": 2
+        },
+        {
+          "country": "Ukraine",
+          "count": 2
+        },
+        {
+          "country": "Iran",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Africa under-represented (6.7%)"
+      ]
+    },
+    "transportation": {
+      "total": 187,
+      "geoScoped": 159,
+      "globalOrNonGeo": 28,
+      "regionPct": {
+        "Africa": 13.8,
+        "Asia": 23.9,
+        "Europe": 23.9,
+        "North America": 6.9,
+        "South America": 1.9,
+        "Middle East & Arab World": 25.2,
+        "Oceania": 4.4
+      },
+      "topCountries": [
+        {
+          "country": "China",
+          "count": 3
+        },
+        {
+          "country": "United States",
+          "count": 3
+        },
+        {
+          "country": "India",
+          "count": 3
+        },
+        {
+          "country": "Indonesia",
+          "count": 3
+        },
+        {
+          "country": "France",
+          "count": 3
+        }
+      ],
+      "flags": []
+    },
+    "architecture": {
+      "total": 191,
+      "geoScoped": 163,
+      "globalOrNonGeo": 28,
+      "regionPct": {
+        "Africa": 1.2,
+        "Asia": 23.9,
+        "Europe": 44.2,
+        "North America": 4.9,
+        "South America": 0.6,
+        "Middle East & Arab World": 24.5,
+        "Oceania": 0.6
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 9
+        },
+        {
+          "country": "Germany",
+          "count": 8
+        },
+        {
+          "country": "France",
+          "count": 6
+        },
+        {
+          "country": "Russia",
+          "count": 6
+        },
+        {
+          "country": "Netherlands",
+          "count": 6
+        }
+      ],
+      "flags": [
+        "Europe over-represented (44.2%)",
+        "Africa under-represented (1.2%)"
+      ]
+    },
+    "famous-landmarks": {
+      "total": 168,
+      "geoScoped": 157,
+      "globalOrNonGeo": 11,
+      "regionPct": {
+        "Africa": 1.9,
+        "Asia": 26.1,
+        "Europe": 33.1,
+        "North America": 5.1,
+        "South America": 1.3,
+        "Middle East & Arab World": 31.8,
+        "Oceania": 0.6
+      },
+      "topCountries": [
+        {
+          "country": "Iran",
+          "count": 4
+        },
+        {
+          "country": "Saudi Arabia",
+          "count": 4
+        },
+        {
+          "country": "Turkey",
+          "count": 4
+        },
+        {
+          "country": "United Kingdom",
+          "count": 4
+        },
+        {
+          "country": "Syria",
+          "count": 4
+        }
+      ],
+      "flags": [
+        "Europe over-represented (33.1%)",
+        "Africa under-represented (1.9%)"
+      ]
+    },
+    "currencies": {
+      "total": 12,
+      "geoScoped": 0,
+      "globalOrNonGeo": 12,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "flags": {
+      "total": 18,
+      "geoScoped": 7,
+      "globalOrNonGeo": 11,
+      "regionPct": {
+        "Africa": 14.3,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 28.6,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 57.1
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "olympic-games": {
+      "total": 87,
+      "geoScoped": 84,
+      "globalOrNonGeo": 3,
+      "regionPct": {
+        "Africa": 7.1,
+        "Asia": 23.8,
+        "Europe": 21.4,
+        "North America": 4.8,
+        "South America": 7.1,
+        "Middle East & Arab World": 33.3,
+        "Oceania": 2.4
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "United Kingdom",
+          "count": 2
+        },
+        {
+          "country": "Algeria",
+          "count": 2
+        },
+        {
+          "country": "Iraq",
+          "count": 2
+        },
+        {
+          "country": "Iran",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Africa under-represented (7.1%)"
+      ]
+    },
+    "animals-of-the-world": {
+      "total": 53,
+      "geoScoped": 46,
+      "globalOrNonGeo": 7,
+      "regionPct": {
+        "Africa": 15.2,
+        "Asia": 13.0,
+        "Europe": 26.1,
+        "North America": 10.9,
+        "South America": 13.0,
+        "Middle East & Arab World": 17.4,
+        "Oceania": 4.3
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 3
+        },
+        {
+          "country": "Australia",
+          "count": 2
+        },
+        {
+          "country": "Canada",
+          "count": 2
+        },
+        {
+          "country": "Brazil",
+          "count": 2
+        }
+      ],
+      "flags": []
+    },
+    "history-of-technology": {
+      "total": 104,
+      "geoScoped": 46,
+      "globalOrNonGeo": 58,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 10.9,
+        "Europe": 73.9,
+        "North America": 10.9,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 4.3
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 6
+        },
+        {
+          "country": "Russia",
+          "count": 6
+        },
+        {
+          "country": "Italy",
+          "count": 4
+        },
+        {
+          "country": "United States",
+          "count": 3
+        },
+        {
+          "country": "Germany",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (73.9%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "cartoons-anime": {
+      "total": 59,
+      "geoScoped": 2,
+      "globalOrNonGeo": 57,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 100.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 2
+        }
+      ],
+      "flags": []
+    },
+    "car-brands": {
+      "total": 26,
+      "geoScoped": 24,
+      "globalOrNonGeo": 2,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 20.8,
+        "Europe": 54.2,
+        "North America": 12.5,
+        "South America": 8.3,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 4.2
+      },
+      "topCountries": [
+        {
+          "country": "Germany",
+          "count": 2
+        },
+        {
+          "country": "Japan",
+          "count": 2
+        },
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Italy",
+          "count": 2
+        },
+        {
+          "country": "United Kingdom",
+          "count": 2
+        }
+      ],
+      "flags": [
+        "Europe over-represented (54.2%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "car-models": {
+      "total": 89,
+      "geoScoped": 0,
+      "globalOrNonGeo": 89,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "supercars-hypercars": {
+      "total": 12,
+      "geoScoped": 0,
+      "globalOrNonGeo": 12,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "classic-cars": {
+      "total": 8,
+      "geoScoped": 3,
+      "globalOrNonGeo": 5,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 33.3,
+        "Europe": 33.3,
+        "North America": 33.3,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 1
+        },
+        {
+          "country": "Japan",
+          "count": 1
+        }
+      ],
+      "flags": []
+    },
+    "electric-vehicles": {
+      "total": 6,
+      "geoScoped": 0,
+      "globalOrNonGeo": 6,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "automotive-technology": {
+      "total": 4,
+      "geoScoped": 0,
+      "globalOrNonGeo": 4,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "motorsports": {
+      "total": 79,
+      "geoScoped": 34,
+      "globalOrNonGeo": 45,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 11.8,
+        "Europe": 64.7,
+        "North America": 8.8,
+        "South America": 5.9,
+        "Middle East & Arab World": 2.9,
+        "Oceania": 5.9
+      },
+      "topCountries": [
+        {
+          "country": "United States",
+          "count": 2
+        },
+        {
+          "country": "Germany",
+          "count": 2
+        },
+        {
+          "country": "Russia",
+          "count": 2
+        },
+        {
+          "country": "Portugal",
+          "count": 1
+        },
+        {
+          "country": "Switzerland",
+          "count": 1
+        }
+      ],
+      "flags": [
+        "Europe over-represented (64.7%)",
+        "Africa under-represented (0.0%)"
+      ]
+    },
+    "f1-teams-drivers": {
+      "total": 16,
+      "geoScoped": 15,
+      "globalOrNonGeo": 1,
+      "regionPct": {
+        "Africa": 6.7,
+        "Asia": 6.7,
+        "Europe": 73.3,
+        "North America": 6.7,
+        "South America": 6.7,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "Germany",
+          "count": 2
+        },
+        {
+          "country": "Italy",
+          "count": 2
+        },
+        {
+          "country": "United Kingdom",
+          "count": 2
+        },
+        {
+          "country": "United States",
+          "count": 1
+        },
+        {
+          "country": "France",
+          "count": 1
+        }
+      ],
+      "flags": [
+        "Europe over-represented (73.3%)",
+        "Africa under-represented (6.7%)"
+      ]
+    },
+    "motorcycle-brands-models": {
+      "total": 36,
+      "geoScoped": 2,
+      "globalOrNonGeo": 34,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 100.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [
+        {
+          "country": "United Kingdom",
+          "count": 1
+        },
+        {
+          "country": "Germany",
+          "count": 1
+        }
+      ],
+      "flags": []
+    },
+    "automotive-history": {
+      "total": 7,
+      "geoScoped": 0,
+      "globalOrNonGeo": 7,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    },
+    "engines-mechanical": {
+      "total": 5,
+      "geoScoped": 0,
+      "globalOrNonGeo": 5,
+      "regionPct": {
+        "Africa": 0.0,
+        "Asia": 0.0,
+        "Europe": 0.0,
+        "North America": 0.0,
+        "South America": 0.0,
+        "Middle East & Arab World": 0.0,
+        "Oceania": 0.0
+      },
+      "topCountries": [],
+      "flags": []
+    }
+  }
+}

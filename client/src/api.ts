@@ -185,6 +185,28 @@ const webApi = {
       body: JSON.stringify({}),
     }),
 
+  pauseRound: (gameId: string) =>
+    request<GameState>(`/api/games/${encodeURIComponent(gameId)}/rounds/pause`, {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+
+  resumeRound: (gameId: string) =>
+    request<GameState>(`/api/games/${encodeURIComponent(gameId)}/rounds/resume`, {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+
+  judgeRound: (
+    gameId: string,
+    outcome: 'bidding_succeeded' | 'bidding_failed',
+    reportedCount?: number
+  ) =>
+    request<GameState>(`/api/games/${encodeURIComponent(gameId)}/rounds/judge`, {
+      method: 'POST',
+      body: JSON.stringify({ outcome, reportedCount }),
+    }),
+
   completeRound: (gameId: string) =>
     request<GameState>(`/api/games/${encodeURIComponent(gameId)}/rounds/complete`, {
       method: 'POST',

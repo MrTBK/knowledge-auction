@@ -2,7 +2,7 @@
 
 :root {
   color-scheme: dark;
-  --font-arabic: "Cairo", "Segoe UI", "Tahoma", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Cairo", "Noto Sans Arabic", "Segoe UI", "Tahoma", system-ui, -apple-system, sans-serif;
   --font-latin: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 

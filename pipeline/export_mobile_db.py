@@ -146,6 +146,7 @@ def main():
         """
         CREATE INDEX idx_q_cat_diff ON questions(category_id, difficulty, is_active);
         CREATE INDEX idx_q_norm ON questions(prompt_norm);
+        PRAGMA user_version = 4;
         VACUUM;
         """
     )

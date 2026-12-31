@@ -8,8 +8,11 @@ import {
   isComboAvailable,
   overrideSubmissionStatus,
   passAuction,
+  pauseAnsweringTimer,
   placeBid,
   replaceRoundQuestion,
+  resolveRoundByJudge,
+  resumeAnsweringTimer,
   startRound,
   submitAnswer,
 } from '../shared/engine.js';
@@ -252,5 +255,64 @@ describe('Knowledge Auction Game Engine', () => {
     expect(game.currentRound?.answering.manualCorrections[0].previousStatus).toBe('rejected');
     expect(game.currentRound?.answering.manualCorrections[0].newStatus).toBe('accepted');
     expect(game.currentRound?.answering.manualCorrections[0].note).toBe('Host accepted partial name');
+  });
+
+  it('freezes remainingSeconds when paused, blocks timeout while paused, and shifts endsAt on resume', () => {
+    let game = createNewGame('g-pause', {
+      team1Name: 'A',
+      team2Name: 'B',
+      timerSeconds: 30,
+      selectedCategoryIds: ['football'],
+      auctionConfig: { minBid: 3, bidIncrement: 1 },
+    });
+    game = startRound(game, catFootball, 'easy', makeQuestion('q-pause'));
+    game = placeBid(game, 'team1', 5, 10_000);
+    game = passAuction(game, 'team2', 11_000);
+    expect(game.currentRound?.answering.endsAt).toBe(41_000);
+
+    // Pause after 10 seconds -> 20s left
+    game = pauseAnsweringTimer(game, 21_000);
+    expect(game.currentRound?.answering.isPaused).toBe(true);
+    expect(game.currentRound?.answering.remainingSeconds).toBe(20);
+
+    // Timeout while paused must be ignored
+    const duringPause = expireAnsweringTimer(game, 99_000);
+    expect(duringPause.currentRound?.phase).toBe('answering');
+
+    // Resume at t=100_000 -> endsAt = 120_000 (20s remaining preserved)
+    game = resumeAnsweringTimer(game, 100_000);
+    expect(game.currentRound?.answering.isPaused).toBe(false);
+    expect(game.currentRound?.answering.endsAt).toBe(120_000);
+  });
+
+  it('resolves rounds directly via host judge decision without typing and prevents double scoring when toggled', () => {
+    let game = createNewGame('g-judge', {
+      team1Name: 'T1',
+      team2Name: 'T2',
+      timerSeconds: 45,
+      selectedCategoryIds: ['football'],
+      auctionConfig: { minBid: 3, bidIncrement: 1 },
+    });
+    game = startRound(game, catFootball, 'easy', makeQuestion('q-judge'));
+    game = placeBid(game, 'team1', 6, 1000);
+    game = passAuction(game, 'team2', 1100);
+
+    // Judge marks Team 1 failed without any typed submissions -> Team 2 gets 200 pts automatically
+    game = resolveRoundByJudge(game, 'bidding_failed', 4, 5000);
+    expect(game.currentRound?.phase).toBe('round_result');
+    expect(game.currentRound?.result?.succeeded).toBe(false);
+    expect(game.currentRound?.result?.awardedTo).toBe('team2');
+    expect(game.teams.team2.score).toBe(200);
+    expect(game.teams.team1.score).toBe(0);
+    expect(game.teams.team1.failedBids).toBe(1);
+
+    // Judge toggles verdict before advancing -> atomically moves 200 pts to Team 1 (no double scoring)
+    game = resolveRoundByJudge(game, 'bidding_succeeded', 6, 6000);
+    expect(game.currentRound?.result?.succeeded).toBe(true);
+    expect(game.currentRound?.result?.awardedTo).toBe('team1');
+    expect(game.teams.team2.score).toBe(0);
+    expect(game.teams.team1.score).toBe(200);
+    expect(game.teams.team1.failedBids).toBe(0);
+    expect(game.teams.team1.successfulBids).toBe(1);
   });
 });

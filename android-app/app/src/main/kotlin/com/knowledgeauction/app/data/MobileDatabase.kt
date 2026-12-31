@@ -3,6 +3,10 @@ package com.knowledgeauction.app.data
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.webkit.JavascriptInterface
 import org.json.JSONArray
 import org.json.JSONObject
@@ -17,31 +21,166 @@ class MobileDatabase(
   private val onMinimize: (() -> Unit)? = null,
 ) {
 
+  companion object {
+    private const val ASSET_DB_VERSION = 4
+  }
+
   private val dbLock = Any()
   private var cachedDb: SQLiteDatabase? = null
+
+  private fun extractAssetDb(targetFile: File) {
+    val tmpFile = File(targetFile.parentFile, "${targetFile.name}.extract")
+    context.assets.open("ka_mobile.bin").use { rawIn ->
+      GZIPInputStream(rawIn).use { gzIn ->
+        FileOutputStream(tmpFile).use { out ->
+          val buf = ByteArray(65536)
+          while (true) {
+            val read = gzIn.read(buf)
+            if (read <= 0) break
+            out.write(buf, 0, read)
+          }
+        }
+      }
+    }
+    if (targetFile.exists()) targetFile.delete()
+    tmpFile.renameTo(targetFile)
+  }
+
+  private fun deleteSqliteWalShm(dbFile: File) {
+    File("${dbFile.absolutePath}-wal").delete()
+    File("${dbFile.absolutePath}-shm").delete()
+  }
+
+  private fun getDbVersion(dbFile: File): Int {
+    return try {
+      SQLiteDatabase.openDatabase(dbFile.absolutePath, null, SQLiteDatabase.OPEN_READONLY).use { oldDb ->
+        oldDb.rawQuery("PRAGMA user_version", null).use { c ->
+          if (c.moveToFirst()) c.getInt(0) else 0
+        }
+      }
+    } catch (_: Exception) {
+      0
+    }
+  }
 
   private fun getDb(): SQLiteDatabase {
     synchronized(dbLock) {
       cachedDb?.let { if (it.isOpen) return it }
       val dbFile: File = context.getDatabasePath("ka_mobile.db")
       dbFile.parentFile?.mkdirs()
+
       if (!dbFile.exists() || dbFile.length() < 1024L) {
-        val tmpFile = File(dbFile.parentFile, "ka_mobile.db.tmp")
-        context.assets.open("ka_mobile.bin").use { rawIn ->
-          GZIPInputStream(rawIn).use { gzIn ->
-            FileOutputStream(tmpFile).use { out ->
-              val buf = ByteArray(65536)
-              while (true) {
-                val read = gzIn.read(buf)
-                if (read <= 0) break
-                out.write(buf, 0, read)
+        deleteSqliteWalShm(dbFile)
+        extractAssetDb(dbFile)
+      } else if (getDbVersion(dbFile) < ASSET_DB_VERSION) {
+        val upgradeFile = File(dbFile.parentFile, "ka_mobile_upgrade.db")
+        deleteSqliteWalShm(upgradeFile)
+        extractAssetDb(upgradeFile)
+
+        // Preserve saved games, match history, custom categories, usage counts, and host custom questions
+        try {
+          SQLiteDatabase.openDatabase(upgradeFile.absolutePath, null, SQLiteDatabase.OPEN_READWRITE).use { newDb ->
+            newDb.execSQL("ATTACH DATABASE ? AS old_db", arrayOf(dbFile.absolutePath))
+            newDb.beginTransaction()
+            try {
+              newDb.execSQL(
+                """
+                INSERT OR REPLACE INTO games (
+                  id, status, team1_name, team2_name, team1_score, team2_score,
+                  timer_seconds, rounds_played, winner, state_json, created_at, updated_at, finished_at
+                )
+                SELECT
+                  id, status, team1_name, team2_name, team1_score, team2_score,
+                  timer_seconds, rounds_played, winner, state_json, created_at, updated_at, finished_at
+                FROM old_db.games
+                """.trimIndent(),
+              )
+              newDb.execSQL(
+                """
+                INSERT OR IGNORE INTO categories (id, slug, name_en, name_ar, icon, sort_order)
+                SELECT id, slug, name_en, name_ar, icon, sort_order
+                FROM old_db.categories
+                """.trimIndent(),
+              )
+              newDb.execSQL(
+                """
+                UPDATE questions
+                SET usage_count = COALESCE(
+                  (SELECT o.usage_count FROM old_db.questions o WHERE o.id = questions.id),
+                  usage_count
+                )
+                """.trimIndent(),
+              )
+              val bundledIds = HashSet<String>()
+              newDb.rawQuery("SELECT id FROM questions", null).use { c ->
+                while (c.moveToNext()) bundledIds.add(c.getString(0))
               }
+              newDb.rawQuery(
+                "SELECT id, category_id, difficulty, prompt_ar, prompt_norm, refs_json, explanation, validation_note, source, usage_count, is_active FROM old_db.questions WHERE id LIKE 'q-custom-%' OR source IN ('manual', 'import', 'custom')",
+                null,
+              ).use { qc ->
+                while (qc.moveToNext()) {
+                  val qid = qc.getString(0)
+                  if (bundledIds.contains(qid)) continue
+                  val oldRefs = JSONArray(qc.getString(5))
+                  val ansArr = JSONArray()
+                  if (oldRefs.length() > 0) {
+                    val idxList = (0 until oldRefs.length()).map { oldRefs.getInt(it).toString() }
+                    val ph = idxList.joinToString(",") { "?" }
+                    newDb.rawQuery(
+                      "SELECT idx, aid, ar, en, al, sid FROM old_db.ans WHERE idx IN ($ph)",
+                      idxList.toTypedArray(),
+                    ).use { ac ->
+                      val byOldIdx = HashMap<Int, JSONObject>()
+                      while (ac.moveToNext()) {
+                        byOldIdx[ac.getInt(0)] = JSONObject().apply {
+                          put("id", ac.getString(1))
+                          put("canonicalAr", ac.getString(2))
+                          put("canonicalEn", ac.getString(3))
+                          put("aliases", JSONArray(ac.getString(4)))
+                          put("sourceId", ac.getString(5))
+                        }
+                      }
+                      for (i in 0 until oldRefs.length()) {
+                        byOldIdx[oldRefs.getInt(i)]?.let { ansArr.put(it) }
+                      }
+                    }
+                  }
+                  if (ansArr.length() == 0) continue
+                  val newRefsJson = insertAnswerEntities(newDb, ansArr)
+                  val qCv = ContentValues().apply {
+                    put("id", qid)
+                    put("category_id", qc.getString(1))
+                    put("difficulty", qc.getString(2))
+                    put("prompt_ar", qc.getString(3))
+                    put("prompt_norm", qc.getString(4))
+                    put("refs_json", newRefsJson)
+                    put("answer_count", ansArr.length())
+                    put("explanation", qc.getString(6) ?: "")
+                    put("validation_note", qc.getString(7) ?: "")
+                    put("source", qc.getString(8) ?: "manual")
+                    put("usage_count", qc.getInt(9))
+                    put("is_active", qc.getInt(10))
+                  }
+                  newDb.insertWithOnConflict("questions", null, qCv, SQLiteDatabase.CONFLICT_REPLACE)
+                }
+              }
+              newDb.setTransactionSuccessful()
+            } finally {
+              newDb.endTransaction()
             }
+            newDb.execSQL("DETACH DATABASE old_db")
           }
+        } catch (_: Exception) {
+          // If old DB schema is unreadable, still finish upgrading the question database safely
         }
-        if (dbFile.exists()) dbFile.delete()
-        tmpFile.renameTo(dbFile)
+
+        deleteSqliteWalShm(dbFile)
+        dbFile.delete()
+        upgradeFile.renameTo(dbFile)
+        deleteSqliteWalShm(upgradeFile)
       }
+
       val db = SQLiteDatabase.openDatabase(dbFile.absolutePath, null, SQLiteDatabase.OPEN_READWRITE)
       db.enableWriteAheadLogging()
       cachedDb = db
@@ -602,5 +741,29 @@ class MobileDatabase(
   @JavascriptInterface
   fun minimizeApp() {
     onMinimize?.invoke()
+  }
+
+  @JavascriptInterface
+  fun vibrateMs(ms: Long) {
+    val clamped = ms.coerceIn(10L, 400L)
+    try {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val vm = context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+        vm?.defaultVibrator?.vibrate(
+          VibrationEffect.createOneShot(clamped, VibrationEffect.DEFAULT_AMPLITUDE),
+        )
+      } else {
+        @Suppress("DEPRECATION")
+        val vib = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+          vib?.vibrate(VibrationEffect.createOneShot(clamped, VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+          @Suppress("DEPRECATION")
+          vib?.vibrate(clamped)
+        }
+      }
+    } catch (_: Exception) {
+      // Ignore haptic hardware errors
+    }
   }
 }
