@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-arabic: "Cairo", "Segoe UI", "Tahoma", system-ui, -apple-system, sans-serif;
+  --font-latin: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  font-family: var(--font-arabic);
+  line-height: 1.5;
+  min-block-size: 100dvb;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.12), transparent 36%),
+    radial-gradient(circle at 82% 14%, rgba(251, 113, 133, 0.12), transparent 36%),
+    radial-gradient(circle at 50% 85%, rgba(251, 191, 36, 0.08), transparent 45%);
+  background-attachment: fixed;
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+/* Accessible high-contrast focus ring */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* Minimum touch target helper */
+.touch-target {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+
+/* Native top-layer modal dialog rules per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-inline-size: min(92dvw, 44rem);
+  max-block-size: 88dvh;
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.25rem;
+  padding: 0;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+}
+
+dialog::backdrop {
+  background: rgba(3, 7, 18, 0.8);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Game-show spotlight card border */
+.stage-card {
+  background: linear-gradient(160deg, rgba(17, 24, 39, 0.94), rgba(11, 17, 32, 0.98));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 18px 45px -18px rgba(0, 0, 0, 0.75);
+}
+
+@keyframes urgentPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.animate-urgent {
+  animation: urgentPulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-urgent {
+    animation: none;
+  }
+}

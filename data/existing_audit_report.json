@@ -1,0 +1,243 @@
+{
+  "auditedAt": "2026-12-31",
+  "totalQuestionsAudited": 25000,
+  "categoriesCount": 50,
+  "summary": {
+    "NEEDS REVIEW": 7348,
+    "REJECTED": 17620,
+    "VERIFIED": 32
+  },
+  "topReasons": [
+    [
+      "Artificial letter/word-length lexical constraint rather than factual knowledge",
+      17614
+    ],
+    [
+      "Sourced from Wikidata only; requires independent cross-verification and source citation",
+      5370
+    ],
+    [
+      "Generic Wikidata relation template; needs natural Arabic rewording and source cross-verification",
+      1978
+    ],
+    [
+      "Verified against curated reference dataset",
+      32
+    ],
+    [
+      "Awkward or overly broad Wikidata taxonomy phrasing: ترتبط بـ (قرية",
+      4
+    ],
+    [
+      "Awkward or overly broad Wikidata taxonomy phrasing: ضمن تصنيف (قرية",
+      1
+    ],
+    [
+      "Awkward or overly broad Wikidata taxonomy phrasing: ترتبط بـ (بلدية",
+      1
+    ]
+  ],
+  "perCategory": {
+    "food": {
+      "NEEDS REVIEW": 34,
+      "REJECTED": 466
+    },
+    "football": {
+      "NEEDS REVIEW": 278,
+      "REJECTED": 222
+    },
+    "general-knowledge": {
+      "NEEDS REVIEW": 402,
+      "REJECTED": 98
+    },
+    "history": {
+      "NEEDS REVIEW": 228,
+      "REJECTED": 272
+    },
+    "science": {
+      "NEEDS REVIEW": 108,
+      "REJECTED": 392
+    },
+    "geography": {
+      "NEEDS REVIEW": 500
+    },
+    "movies-series": {
+      "NEEDS REVIEW": 291,
+      "REJECTED": 209
+    },
+    "music": {
+      "NEEDS REVIEW": 343,
+      "REJECTED": 157
+    },
+    "sports": {
+      "NEEDS REVIEW": 89,
+      "REJECTED": 411
+    },
+    "riddles": {
+      "NEEDS REVIEW": 45,
+      "VERIFIED": 15,
+      "REJECTED": 440
+    },
+    "technology": {
+      "NEEDS REVIEW": 40,
+      "REJECTED": 460
+    },
+    "animals": {
+      "NEEDS REVIEW": 39,
+      "REJECTED": 461
+    },
+    "countries-capitals": {
+      "NEEDS REVIEW": 61,
+      "REJECTED": 439
+    },
+    "inventions": {
+      "NEEDS REVIEW": 78,
+      "REJECTED": 422
+    },
+    "famous-people": {
+      "NEEDS REVIEW": 275,
+      "REJECTED": 225
+    },
+    "brands-logos": {
+      "NEEDS REVIEW": 218,
+      "REJECTED": 282
+    },
+    "video-games": {
+      "NEEDS REVIEW": 156,
+      "REJECTED": 344
+    },
+    "internet-social-media": {
+      "NEEDS REVIEW": 70,
+      "REJECTED": 430
+    },
+    "cars-automobiles": {
+      "NEEDS REVIEW": 134,
+      "REJECTED": 366
+    },
+    "space-astronomy": {
+      "NEEDS REVIEW": 57,
+      "REJECTED": 443
+    },
+    "human-body": {
+      "NEEDS REVIEW": 5,
+      "REJECTED": 495
+    },
+    "nature-environment": {
+      "NEEDS REVIEW": 40,
+      "REJECTED": 460
+    },
+    "mathematics": {
+      "NEEDS REVIEW": 108,
+      "REJECTED": 392
+    },
+    "languages-words": {
+      "NEEDS REVIEW": 262,
+      "REJECTED": 238
+    },
+    "books-literature": {
+      "NEEDS REVIEW": 314,
+      "REJECTED": 186
+    },
+    "art-painting": {
+      "NEEDS REVIEW": 274,
+      "REJECTED": 226
+    },
+    "fashion": {
+      "NEEDS REVIEW": 36,
+      "REJECTED": 464
+    },
+    "world-traditions": {
+      "NEEDS REVIEW": 64,
+      "REJECTED": 436
+    },
+    "mythology": {
+      "NEEDS REVIEW": 9,
+      "REJECTED": 491
+    },
+    "business-economy": {
+      "NEEDS REVIEW": 245,
+      "REJECTED": 255
+    },
+    "tunisia": {
+      "NEEDS REVIEW": 268,
+      "REJECTED": 232
+    },
+    "arab-world": {
+      "NEEDS REVIEW": 345,
+      "REJECTED": 155
+    },
+    "world-records": {
+      "NEEDS REVIEW": 338,
+      "REJECTED": 162
+    },
+    "basketball": {
+      "NEEDS REVIEW": 153,
+      "REJECTED": 347
+    },
+    "formula-1": {
+      "NEEDS REVIEW": 62,
+      "REJECTED": 438
+    },
+    "tennis": {
+      "NEEDS REVIEW": 124,
+      "REJECTED": 376
+    },
+    "desserts": {
+      "NEEDS REVIEW": 24,
+      "REJECTED": 476
+    },
+    "cooking-recipes": {
+      "NEEDS REVIEW": 36,
+      "REJECTED": 464
+    },
+    "drinks": {
+      "NEEDS REVIEW": 28,
+      "REJECTED": 472
+    },
+    "professions": {
+      "NEEDS REVIEW": 3,
+      "REJECTED": 497
+    },
+    "education": {
+      "NEEDS REVIEW": 153,
+      "REJECTED": 347
+    },
+    "transportation": {
+      "NEEDS REVIEW": 191,
+      "REJECTED": 309
+    },
+    "architecture": {
+      "NEEDS REVIEW": 191,
+      "REJECTED": 309
+    },
+    "famous-landmarks": {
+      "NEEDS REVIEW": 174,
+      "REJECTED": 326
+    },
+    "currencies": {
+      "NEEDS REVIEW": 21,
+      "REJECTED": 479
+    },
+    "flags": {
+      "NEEDS REVIEW": 50,
+      "VERIFIED": 17,
+      "REJECTED": 433
+    },
+    "olympic-games": {
+      "NEEDS REVIEW": 89,
+      "REJECTED": 411
+    },
+    "animals-of-the-world": {
+      "NEEDS REVIEW": 73,
+      "REJECTED": 427
+    },
+    "history-of-technology": {
+      "NEEDS REVIEW": 104,
+      "REJECTED": 396
+    },
+    "cartoons-anime": {
+      "NEEDS REVIEW": 118,
+      "REJECTED": 382
+    }
+  }
+}

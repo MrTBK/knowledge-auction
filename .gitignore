@@ -1,0 +1,24 @@
+node_modules/
+dist/
+dist-server/
+coverage/
+.env
+.env.*
+
+# Derived / local databases & raw scrape caches
+data/knowledge_auction.db
+data/knowledge_auction.db-*
+pipeline/cache/
+pipeline/__pycache__/
+
+# Android build artifacts & secrets (NEVER commit signing keys or passwords)
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/keystore.properties
+*.jks
+*.keystore
+*.p12
+*.apk
+release/

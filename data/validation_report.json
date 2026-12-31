@@ -1,0 +1,313 @@
+{
+  "valid": true,
+  "categoriesCount": 50,
+  "totalQuestions": 25000,
+  "uniquePromptsCount": 25000,
+  "minAnswersPerQuestion": 8,
+  "errorsCount": 0,
+  "warningsCount": 0,
+  "errors": [],
+  "warnings": [],
+  "perCategory": {
+    "food": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "football": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "general-knowledge": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "history": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "science": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "geography": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "movies-series": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "music": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "sports": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "riddles": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "technology": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "animals": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "countries-capitals": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "inventions": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "famous-people": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "brands-logos": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "video-games": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "internet-social-media": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "cars-automobiles": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "space-astronomy": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "human-body": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "nature-environment": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "mathematics": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "languages-words": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "books-literature": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "art-painting": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "fashion": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "world-traditions": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "mythology": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "business-economy": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "tunisia": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "arab-world": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "world-records": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "basketball": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "formula-1": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "tennis": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "desserts": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "cooking-recipes": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "drinks": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "professions": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "education": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "transportation": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "architecture": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "famous-landmarks": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "currencies": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "flags": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "olympic-games": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "animals-of-the-world": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "history-of-technology": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    },
+    "cartoons-anime": {
+      "easy": 167,
+      "total": 500,
+      "medium": 167,
+      "hard": 166
+    }
+  }
+}
